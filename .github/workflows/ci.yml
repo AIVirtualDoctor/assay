@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Typecheck and tests (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Official solc builds are downloaded once (linux-amd64 native, keccak256-checked) and cached.
+      ASSAY_SOLC_CACHE: ${{ github.workspace }}/.solc-cache
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4 # version from "packageManager" in package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Cache compilers
+        uses: actions/cache@v4
+        with:
+          path: |
+            .solc-cache
+            ~/.cache/hardhat-nodejs
+          key: solc-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: solc-${{ runner.os }}-
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the registry contracts (Hardhat types for the typecheck)
+        run: pnpm --filter @assay/registry build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Tests
+        # No .env and no ASSAY_GOLDEN_DIR: the golden recordings are skipped, everything else runs offline.
+        run: pnpm test

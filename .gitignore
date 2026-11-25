@@ -1,0 +1,47 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+*.key
+*.seed
+
+# dependencies and build output
+node_modules/
+dist/
+dist-snapshot/
+apps/web/snapshot/
+out/
+cache/
+broadcast/
+artifacts/
+.solc-cache/
+
+# local state
+*.sqlite
+*.sqlite-journal
+.DS_Store
+Thumbs.db
+
+data/
+*.signed.json
+deployments.local.json
+*.tsbuildinfo
+# local tooling
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.cursorrules
+.windsurfrules
+.aider*
+.codex/
+.superset/
+.mcp.json
+.github/copilot-instructions.md
+.vscode/
+.idea/
+
+# local demo recordings
+media/

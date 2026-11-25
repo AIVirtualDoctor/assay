@@ -1,0 +1,36 @@
+Assay
+Copyright (c) 2026 Assay contributors. Licensed under the MIT License (see LICENSE).
+
+This product includes the following third-party code, unmodified:
+
+QoreChain custody kit v0.1.1 (code/ts/src/address.ts, code/ts/src/bech32.ts)
+  Location: packages/core/src/vendor/custody-kit/
+  Copyright 2026 QoreChain Association
+  Licensed under the Apache License, Version 2.0.
+  A copy of the license is in packages/core/src/vendor/custody-kit/LICENSE.
+  Source: https://github.com/qorechain/qorechain-custody-kit
+
+QoreChain Asset Kit v0.1.0 (QoreChainHybridHolderGuard and the interfaces it imports)
+  Location: examples/asset-kit-guard/bundle.json (as compiler input)
+  Copyright 2026 QoreChain Association
+  Licensed under the Apache License, Version 2.0.
+  Its LICENSE and NOTICE are kept unmodified in examples/asset-kit-guard/.
+  Source: https://github.com/qorechain/qorechain-asset-kit
+
+OpenZeppelin Contracts 5.5.0 (Ownable, Ownable2Step, Context)
+  Location: examples/asset-kit-guard/bundle.json (as compiler input)
+  Copyright (c) 2016-2025 Zeppelin Group Ltd. MIT License, text in examples/third-party/OpenZeppelin-LICENSE.
+
+forge-std 1.17.0
+  Location: examples/assay-registry.bundle.json (as compiler input; imported by the Solidity tests)
+  Copyright Contributors to Forge Standard Library. MIT OR Apache-2.0, MIT text in
+  examples/third-party/forge-std-LICENSE-MIT.
+
+Hallmark (HallmarkRegistry read ABI: struct layouts and view function signatures)
+  Location: packages/core/src/hallmark.ts
+  Copyright (c) 2026 Komang Agus Wira Adnyana. MIT License, text in packages/core/src/vendor/hallmark/LICENSE.
+  Source: https://github.com/agvswira/hallmark (contracts/src/HallmarkRegistry.sol)
+  Assay only reads Hallmark's registry; Hallmark is a separate project.
+
+The Solidity compiler (solc, GPL-3.0) is not included. It is used as an npm dependency, and
+official compiler builds are downloaded at run time and checked against their published keccak256.

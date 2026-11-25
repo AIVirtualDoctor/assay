@@ -1,0 +1,49 @@
+{
+  "name": "@assay/registry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "AssayRegistry: ML-DSA-87 publisher attestations for verified contracts on the QoreChain EVM.",
+  "exports": {
+    ".": "./abi.ts",
+    "./relay": "./scripts/lib/relay.ts",
+    "./gate": "./scripts/lib/gate.ts"
+  },
+  "scripts": {
+    "build": "hardhat build",
+    "test": "hardhat test",
+    "window": "tsx --env-file=../../.env scripts/window.ts",
+    "deploy": "tsx --env-file=../../.env scripts/deploy.ts",
+    "deploy:testnet": "tsx --env-file=../../.env scripts/deploy.ts all",
+    "typecheck": "tsc --noEmit",
+    "relayer": "tsx --env-file=../../.env scripts/relayer.ts",
+    "demo:leaked-key": "hardhat run scripts/leaked-key-demo.ts"
+  },
+  "dependencies": {
+    "@assay/core": "workspace:*",
+    "@cosmjs/stargate": "0.39.0",
+    "@qorechain/evm": "0.14.0",
+    "@qorechain/pqc": "0.2.3",
+    "@qorechain/qoresign": "0.2.0",
+    "@qorechain/sdk": "0.14.0",
+    "viem": "2.58.4"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.1.9",
+    "@nomicfoundation/hardhat-ignition-viem": "^3.1.6",
+    "@nomicfoundation/hardhat-keystore": "^3.1.2",
+    "@nomicfoundation/hardhat-network-helpers": "^3.0.12",
+    "@nomicfoundation/hardhat-node-test-runner": "^3.1.2",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@nomicfoundation/hardhat-verify": "^3.1.4",
+    "@nomicfoundation/hardhat-viem": "^3.1.0",
+    "@nomicfoundation/hardhat-viem-assertions": "^3.1.5",
+    "@nomicfoundation/ignition-core": "^3.1.11",
+    "@types/node": "^22.7.5",
+    "forge-std": "https://codeload.github.com/foundry-rs/forge-std/tar.gz/refs/tags/v1.17.0",
+    "hardhat": "^3.21.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

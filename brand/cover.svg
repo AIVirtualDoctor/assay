@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Assay cover: See the source. Know who signed it.">
+  <title>Assay — See the source. Know who signed it.</title>
+  <rect width="1280" height="720" fill="#0E1726"/>
+  <!-- faint bytecode texture -->
+  <g font-family="Consolas, 'Courier New', monospace" font-size="22" fill="#F6F3EC" fill-opacity="0.06">
+    <text x="60" y="90">6080604052348015600e575f5ffd5b50600436106030575f3560e01c8063</text>
+    <text x="60" y="130">a264697066735822122041c9f3b07d5e8a16e2f0b4c7d9a3516e8f2b0c4d</text>
+    <text x="60" y="610">5b5f5ffd5b603a6044565b60405190815260200160405180910390f35b5f</text>
+    <text x="60" y="650">64736f6c634300081c0033a2646970667358221220e8b3392fbf710e1726</text>
+  </g>
+  <!-- mark -->
+  <g transform="translate(96,216) scale(3)">
+    <polygon points="28,4 68,4 92,28 92,68 68,92 28,92 4,68 4,28" fill="#0E1726" stroke="#E8B339" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="31,12 65,12 84,31 84,65 65,84 31,84 12,65 12,31" fill="none" stroke="#E8B339" stroke-opacity="0.35" stroke-width="1.5"/>
+    <path d="M27 50 L42 65 L70 33" fill="none" stroke="#E8B339" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- wordmark and tagline -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="456" y="330" font-size="120" font-weight="700" letter-spacing="22" fill="#F6F3EC">ASSAY</text>
+    <text x="460" y="400" font-size="40" font-weight="400" fill="#E8B339">See the source. Know who signed it.</text>
+    <text x="460" y="462" font-size="26" font-weight="400" fill="#F6F3EC" fill-opacity="0.75">Contract verification with post-quantum publisher signatures</text>
+    <rect x="460" y="500" width="456" height="48" rx="24" fill="none" stroke="#E8B339" stroke-width="2"/>
+    <text x="484" y="532" font-size="22" font-weight="600" fill="#E8B339">Post-Quantum dApp · QoreChain testnet</text>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "name": "assay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Source-to-bytecode contract verification for the QoreChain EVM, with ML-DSA-87 publisher attestations.",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "typecheck": "pnpm -r typecheck",
+    "api": "pnpm --filter @assay/api start",
+    "web": "pnpm --filter @assay/web dev",
+    "assay": "pnpm --silent --dir apps/cli exec tsx src/main.ts",
+    "judge": "pnpm assay check --address 0x23f35f7923CE63F9A67cdC4443d1Bc9e3Bea82d5 --bundle examples/assay-registry.bundle.json --require-attestation && pnpm assay check --address 0xE750A3F49186e3deA84F1cd88879DBD4BCE747e6 --bundle examples/asset-kit-guard/bundle.json --require-attestation",
+    "mcp": "pnpm --filter @assay/mcp start",
+    "build": "pnpm --filter @assay/web build"
+  },
+  "dependencies": {
+    "@qorechain/evm": "0.14.0",
+    "@qorechain/mcp": "0.1.1",
+    "@qorechain/pqc": "0.2.3",
+    "@qorechain/qore-cli": "0.1.1",
+    "@qorechain/qorescan": "0.1.0",
+    "@qorechain/qoresign": "0.2.0",
+    "@qorechain/qorex-types": "0.1.0",
+    "@qorechain/sdk": "0.14.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

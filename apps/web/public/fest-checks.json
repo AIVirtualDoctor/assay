@@ -1,0 +1,684 @@
+{
+  "checkedAt": "2026-11-25",
+  "network": "qorechain-diana",
+  "matched": 38,
+  "exact": 13,
+  "mismatched": 0,
+  "errors": 0,
+  "notReproduced": 10,
+  "noPublicSource": 3,
+  "contracts": [
+    {
+      "name": "QoreStamp",
+      "team": "qorestamp-2",
+      "repo": "github.com/cezo484/qorestamp",
+      "address": "0x0edcf72466d381573d39919af1749ef3c91a4828",
+      "status": "exact_match",
+      "compiler": "0.8.28",
+      "evmVersion": "prague",
+      "runtimeBytes": 1683,
+      "runtimeCodeHash": "0xa8bb67ba43e8b6f5e4d60960a88aa7234f0ff002758b903c0bb229c30bfdb2b6",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "KavachVault",
+      "team": "kavach-vault",
+      "repo": "github.com/Abhishek222983101/kavach-vault",
+      "address": "0x10256edd0877436ffcba8a62b0598f4bad01514b",
+      "status": "exact_match",
+      "compiler": "0.8.28",
+      "evmVersion": "cancun",
+      "runtimeBytes": 10052,
+      "runtimeCodeHash": "0xc3c287904e34988a152f709dbc2eb9b80fb818cde48f2ae6599ab9864980be5c",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "PriceFeed",
+      "team": "sealed-scouts",
+      "repo": "github.com/AaroneGeorge/Sealed-Scouts",
+      "address": "0x110a96a80c15b848e6eb2b2763b4edb0da8d9660",
+      "status": "match",
+      "compiler": "0.8.24",
+      "evmVersion": "cancun",
+      "runtimeBytes": 20645,
+      "runtimeCodeHash": "0xf67a4cc947d9196638286ebe9fc8e2d40aeffa2ed1b351d5fd45f2a31b533e72",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "ScoutLend",
+      "team": "sealed-scouts",
+      "repo": "github.com/AaroneGeorge/Sealed-Scouts",
+      "address": "0x22f08118c899a2b970268516ff6dd1447ad6f397",
+      "status": "match",
+      "compiler": "0.8.24",
+      "evmVersion": "cancun",
+      "runtimeBytes": 3625,
+      "runtimeCodeHash": "0xc6803967a8c5ea6253a995f87d367a2e1204f06e061dba8582d61c1b61273e7b",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "EscrowVaultV5",
+      "team": "redzone",
+      "repo": "github.com/ponram06/redzone",
+      "address": "0x241767f1d799149060d133001cf4728d85ac41b7",
+      "status": "match",
+      "compiler": "0.8.28",
+      "evmVersion": null,
+      "runtimeBytes": 13220,
+      "runtimeCodeHash": "0x62a5d590dd19bbf3913638675e41ec7ce3801d2a6d3026a134e612b08cdde942",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "TheRecord",
+      "team": "the-record",
+      "repo": "github.com/0xaje/TheRecord",
+      "address": "0x25721b3be0f24438da7daed4c800b073ef9bb802",
+      "status": "match",
+      "compiler": "0.8.28",
+      "evmVersion": null,
+      "runtimeBytes": 4961,
+      "runtimeCodeHash": "0x7063ae68f4211439d6f70d89b7f79cc1ed082103ea259376fed5c110d40defe4",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "CrossVMescrowLive",
+      "team": "cross-vm-escrow",
+      "repo": "github.com/tydavid5/cross-vm-escrow",
+      "address": "0x2aae26e2a1d8397ac9341e5a936af1ae340b0c2b",
+      "status": "match",
+      "compiler": "0.8.28",
+      "evmVersion": null,
+      "runtimeBytes": 7325,
+      "runtimeCodeHash": "0x248db562284ea6345197ed533248ce02e48e7eddc71600fa4e14bfcdbc83b0b3",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "RescueRun",
+      "team": "q-day-rescue-run",
+      "repo": "github.com/Ajengayukusu/qday-rescue-run",
+      "address": "0x2da829d9f363d4463c529d4c2170a80d13955301",
+      "status": "exact_match",
+      "compiler": "0.8.24",
+      "evmVersion": "paris",
+      "runtimeBytes": 3143,
+      "runtimeCodeHash": "0x26ec878acd71fb9e00606d7c03f75f3f4b275c0e275dcfdc088c376cbb0bc264",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "PQTimelockVault",
+      "team": "pq-timelock-vault",
+      "repo": "github.com/b19bay/qore-timelock-vault",
+      "address": "0x2dd1d8b68da66948dd34f0efaab1edc87440e533",
+      "status": "exact_match",
+      "compiler": "0.8.28",
+      "evmVersion": "prague",
+      "runtimeBytes": 5378,
+      "runtimeCodeHash": "0x7c9ed7413125066d67dc1381524d117009c58755a94b150db573250c2539ee5b",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "QoreNames",
+      "team": "xore-names",
+      "repo": "github.com/taufikalmahdi87/xore-names",
+      "address": "0x3263466de1f8d45db977eeed993c5e4fc03af051",
+      "status": "match",
+      "compiler": "0.8.20",
+      "evmVersion": null,
+      "runtimeBytes": 10301,
+      "runtimeCodeHash": "0xe7b5be140d07aa72656fbc5bc64d6b17c16a33293c62de642132022e8621c123",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "KavachColdVault",
+      "team": "kavach-vault",
+      "repo": "github.com/Abhishek222983101/kavach-vault",
+      "address": "0x3fc71af5badd701ff7d718df932e0ddf8612149f",
+      "status": "exact_match",
+      "compiler": "0.8.28",
+      "evmVersion": "cancun",
+      "runtimeBytes": 2800,
+      "runtimeCodeHash": "0x48d592e2dc8f05290d89dd37459626f9def49fca5c744feb2824883c15ee276d",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "PQCCertificate",
+      "team": "pqc-certificate",
+      "repo": "github.com/arya161100/pqc-certificate",
+      "address": "0x48950af0197506a605bfdedaf553e795e08f28fb",
+      "status": "match",
+      "compiler": "0.8.24",
+      "evmVersion": null,
+      "runtimeBytes": 4784,
+      "runtimeCodeHash": "0x149157180b9012013ebf27ddadeb9ccc98b92229fc10608749e405c217fdf353",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "QDayPass",
+      "team": "q-day-pass",
+      "repo": "github.com/Mikey719-MI/qday-pass",
+      "address": "0x50f6d1d359adc7607ff576e3eb123bfb2d3ee487",
+      "status": "match",
+      "compiler": "0.8.28",
+      "evmVersion": null,
+      "runtimeBytes": 1635,
+      "runtimeCodeHash": "0x0550a45a6e3397cc5dc6db38865e4a7bf0e1296194a33b1197e985a52f5b7fa5",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "DianaDemoToken",
+      "team": "plinth",
+      "repo": "github.com/antarktier/plinth",
+      "address": "0x51b21e24993802e47f26c7fff2a54b5d043de741",
+      "status": "match",
+      "compiler": "0.8.24",
+      "evmVersion": null,
+      "runtimeBytes": 3304,
+      "runtimeCodeHash": "0x5e3af7dd069f095ae2e8caf858a4579d1adcb79c06e0b7fd796e3dc7d8cf808e",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "Settlement",
+      "team": "plinth",
+      "repo": "github.com/antarktier/plinth",
+      "address": "0x59f93023192f023f041a088612c7ebf6217de452",
+      "status": "match",
+      "compiler": "0.8.24",
+      "evmVersion": null,
+      "runtimeBytes": 13722,
+      "runtimeCodeHash": "0x88234db5671937f3f74483c7d76c7823942576b1510ada5f852250610f403781",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "DcaGuard",
+      "team": "dca-guard",
+      "repo": "github.com/tydavid5/dca-guard",
+      "address": "0x5f2024c7802d656334d3e5a7315516eae2ae8cb6",
+      "status": "match",
+      "compiler": "0.8.28",
+      "evmVersion": null,
+      "runtimeBytes": 4156,
+      "runtimeCodeHash": "0x75ff85a250354366cc4252d025ca0c21eae6efe994b4d39bfe7039c4a4f0398d",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "QuantumSafeCertificate",
+      "team": "quantum-safe-certificate",
+      "repo": "github.com/zawaproust/quantum-safe-certificate",
+      "address": "0x635ce52a842f305e862be82aa51f9de13f7c061c",
+      "status": "match",
+      "compiler": "0.8.20",
+      "evmVersion": null,
+      "runtimeBytes": 3251,
+      "runtimeCodeHash": "0xa3b19bd9db3e5a0349247c55392f9d9430b512d50ce703e3e18bc02a3ad0a441",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "VestCrossV2",
+      "team": "vestcross",
+      "repo": "github.com/Ajengayukusu/vestcross",
+      "address": "0x64ab1fabea011ca0395ad835ec38b590cf76c295",
+      "status": "exact_match",
+      "compiler": "0.8.24",
+      "evmVersion": "paris",
+      "runtimeBytes": 7354,
+      "runtimeCodeHash": "0xe7f3a83ec73a1d22d9975d4990b7f3279dc4f1d8ed086a2142d6bb5fb0a5dcd3",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "QNS",
+      "team": "qns-qore-name-service",
+      "repo": "github.com/Robotmac01/qns",
+      "address": "0x6f23dc0ab6cb9dbe24dcf068b3ae424d8be19c3e",
+      "status": "match",
+      "compiler": "0.8.28",
+      "evmVersion": null,
+      "runtimeBytes": 9838,
+      "runtimeCodeHash": "0x950bd6ecf48d7fc8841b422ecda02491854dd041e3f6f83aa4ccd67e642d2eb8",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "PayoutGateV2",
+      "team": "ledgerpump",
+      "repo": "github.com/lahdlahd/ledgerpump",
+      "address": "0x706b8137f170ea31661ff1e6f4e0e2b75ecc416f",
+      "status": "match",
+      "compiler": "0.8.24",
+      "evmVersion": "paris",
+      "runtimeBytes": 4029,
+      "runtimeCodeHash": "0x5aad681686355bb78779f37253340e8c4365e57ce26d82eec2a56ca3217c1609",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "MockAMM",
+      "team": "dca-guardian-agent",
+      "repo": "github.com/Ajengayukusu/dca-guardian-agent",
+      "address": "0x7bb5bfe3b4baf711eaa6f4832296e31274b51f9d",
+      "status": "exact_match",
+      "compiler": "0.8.24",
+      "evmVersion": "paris",
+      "runtimeBytes": 1123,
+      "runtimeCodeHash": "0xefab6cfe0817c5289ebaa4ded9f1841e7c9daf4ba5a19d966405e620a58ad8fc",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "DianaDemoToken",
+      "team": "plinth",
+      "repo": "github.com/antarktier/plinth",
+      "address": "0x980d3fec579efc005f882d30b5ac6cf34c1e0486",
+      "status": "match",
+      "compiler": "0.8.24",
+      "evmVersion": null,
+      "runtimeBytes": 3304,
+      "runtimeCodeHash": "0x5e3af7dd069f095ae2e8caf858a4579d1adcb79c06e0b7fd796e3dc7d8cf808e",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "SealedMedRegistry",
+      "team": "sealedmed-referral",
+      "repo": "github.com/Ajengayukusu/sealedmed-referral",
+      "address": "0x9aa1ef27d14f46e5fbe399ce2402fdc0673b65c1",
+      "status": "exact_match",
+      "compiler": "0.8.24",
+      "evmVersion": "paris",
+      "runtimeBytes": 2189,
+      "runtimeCodeHash": "0x291e228a6233ea1cdafbca29e11150ed456fd7aeb97226f4fde66a6c276a0bad",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "HallmarkRegistry",
+      "team": "hallmark",
+      "repo": "github.com/agvswira/hallmark",
+      "address": "0xa901ee7138266abc456c8d717fa94b043078b8c4",
+      "status": "exact_match",
+      "compiler": "0.8.28",
+      "evmVersion": "prague",
+      "runtimeBytes": 5787,
+      "runtimeCodeHash": "0x3e712b7d83ea10f3dc6677a92e057ab6d9a70445da61b67b41de031f17ac5239",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "QuantumEscrowLive",
+      "team": "quantum-escrow",
+      "repo": "github.com/tydavid5/quantum-escrow",
+      "address": "0xb014d1d21dee9536e66d12097a7ecf16df4cb506",
+      "status": "match",
+      "compiler": "0.8.28",
+      "evmVersion": null,
+      "runtimeBytes": 11350,
+      "runtimeCodeHash": "0x7a46c112919a41035b2a876c14f608239a56eee96a1f92da02a968e7125de92d",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "MockERC20",
+      "team": "dca-guardian-agent",
+      "repo": "github.com/Ajengayukusu/dca-guardian-agent",
+      "address": "0xb2bf86ad19480242afb45e883298139e011a7ebb",
+      "status": "exact_match",
+      "compiler": "0.8.24",
+      "evmVersion": "paris",
+      "runtimeBytes": 1912,
+      "runtimeCodeHash": "0xc619505f1d6154e26d349664180872dabde305e47bae76e734f13b34e6e5b27a",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "DeedLockEscrow",
+      "team": "deedlock-escrow",
+      "repo": "github.com/Ajengayukusu/deedlock-escrow",
+      "address": "0xb6d7B326F44729772dbAD5B094B61E40C1a71b07",
+      "status": "exact_match",
+      "compiler": "0.8.24",
+      "evmVersion": "paris",
+      "runtimeBytes": 8618,
+      "runtimeCodeHash": "0x9f33659b2eefbe6ab487960450a2d6c5fa28be3f93134e2fd67f4ec91fa6f8be",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "PQ402Escrow",
+      "team": "pq-402",
+      "repo": "github.com/raldblox/pq-402",
+      "address": "0xb7384fe171670fba5af74fc8f5aa99ef084025cd",
+      "status": "match",
+      "compiler": "0.8.28",
+      "evmVersion": null,
+      "runtimeBytes": 6283,
+      "runtimeCodeHash": "0x0adb3a86b3d1e8cece2efe53b406c05ae00f8bbae716278bd3ea934e311d1499",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "QoreStampRegistry",
+      "team": "qorestamp",
+      "repo": "github.com/binasalama12/qorestamp",
+      "address": "0xbbfcc2956dc59fc38ffa9ac154f3ee81b1d64832",
+      "status": "match",
+      "compiler": "0.8.38",
+      "evmVersion": null,
+      "runtimeBytes": 2021,
+      "runtimeCodeHash": "0xf8b2d23719091658c3cf3fd1ad7b55c18e62be0427169419b127c38439a99e3e",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "PqcKeyCheck",
+      "team": "unyoke",
+      "repo": "github.com/phoenix-2203/unyoke",
+      "address": "0xc4d2b554be4014656cf5938b5e2f0561011cb5f9",
+      "status": "match",
+      "compiler": "0.8.28",
+      "evmVersion": null,
+      "runtimeBytes": 814,
+      "runtimeCodeHash": "0x06e033632476a25987c4a1bb2f072a89ed56a027079ed00f7c0124b4dffa4234",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "OreVeilSettler",
+      "team": "oreveil",
+      "repo": "github.com/youngcrypton/Orveil",
+      "address": "0xc6dcb4577c1b36b78721f9ac656df684f89a6e44",
+      "status": "exact_match",
+      "compiler": "0.8.24",
+      "evmVersion": "paris",
+      "runtimeBytes": 4539,
+      "runtimeCodeHash": "0x52797c5d4a891a46e07e26b6409d1390375e170225110016be7c5fdd5a97cb04",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "PayoutGateV3",
+      "team": "ledgerpump",
+      "repo": "github.com/lahdlahd/ledgerpump",
+      "address": "0xd89ea4d20f5e6a45f6b357bf2eaaf84d2d1d99ec",
+      "status": "match",
+      "compiler": "0.8.24",
+      "evmVersion": "paris",
+      "runtimeBytes": 5565,
+      "runtimeCodeHash": "0xe99a71acbe8d53f320ff892c06156ad6b27dcee573360ed0880eb0ed770df53b",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "GuardianVault",
+      "team": "dca-guardian-agent",
+      "repo": "github.com/Ajengayukusu/dca-guardian-agent",
+      "address": "0xe60A81a25De2115837218D59745942e94aB38Ae8",
+      "status": "exact_match",
+      "compiler": "0.8.24",
+      "evmVersion": "paris",
+      "runtimeBytes": 7884,
+      "runtimeCodeHash": "0xb7c680e12036915a868d2f46f72d1de34a0674e06223cd159c2f3d6d64d3258d",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "PQCVerifier",
+      "team": "pqc-certificate",
+      "repo": "github.com/arya161100/pqc-certificate",
+      "address": "0xebd4666c3795f4a563e65596d42713cb41437073",
+      "status": "match",
+      "compiler": "0.8.24",
+      "evmVersion": null,
+      "runtimeBytes": 1536,
+      "runtimeCodeHash": "0x5b5c4dbc22512b71a37553bdee4813a24bf8c59238b626f8ee4e9191f0509ed4",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "RobotRegistryV4",
+      "team": "redzone",
+      "repo": "github.com/ponram06/redzone",
+      "address": "0xef521a3a178a344a5cdd6854271e1fca466fa115",
+      "status": "match",
+      "compiler": "0.8.28",
+      "evmVersion": null,
+      "runtimeBytes": 19975,
+      "runtimeCodeHash": "0xc9b84be2b126d526a4cb6c1ccaa91e38f583a845380ce4705bfa22afea811087",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "CistaVerifier",
+      "team": "cista",
+      "repo": "github.com/phoenix-2203/cista",
+      "address": "0xf26924d19029d1f1a253a3e079b16fd68b8519d8",
+      "status": "match",
+      "compiler": "0.8.28",
+      "evmVersion": null,
+      "runtimeBytes": 4906,
+      "runtimeCodeHash": "0x35b064dc4fa725e1a955e1bc6b7006078267dbad4c19a7f61543af2765e8b93c",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "TheRecordV2",
+      "team": "the-record",
+      "repo": "github.com/0xaje/TheRecord",
+      "address": "0xf2dba66fcb0e4e1aa619a2cea981935f5b38fd0f",
+      "status": "match",
+      "compiler": "0.8.28",
+      "evmVersion": null,
+      "runtimeBytes": 6291,
+      "runtimeCodeHash": "0x297f4c9f566b4f9a95992134ae9fda05cca18510e66ec15f75f2247f9ab9cf8b",
+      "pqc": {
+        "pqcVerify": true,
+        "pqcKeyStatus": true
+      }
+    },
+    {
+      "name": "Qapsule",
+      "team": "qapsule",
+      "repo": "github.com/anpratama/qapsule",
+      "address": "0xfe5ee7ee9c4820144d7c95f5916722bbcbc492cc",
+      "status": "match",
+      "compiler": "0.8.28",
+      "evmVersion": null,
+      "runtimeBytes": 4816,
+      "runtimeCodeHash": "0xc56274bccb9c6a4934ca866da282d7b061892699612086d4d9105ee5f5dc3784",
+      "pqc": {
+        "pqcVerify": false,
+        "pqcKeyStatus": false
+      }
+    },
+    {
+      "name": "q-day-rescue-run",
+      "team": "q-day-rescue-run",
+      "repo": "github.com/Ajengayukusu/qday-rescue-run",
+      "address": "0xe589ec857101bf2ecd874edcc80ddf2f63fee59a",
+      "status": "not_reproduced",
+      "reason": "the current public source did not rebuild to the deployed code (solc 0.8.24, 10 settings tried); the repository may have changed since deployment"
+    },
+    {
+      "name": "latticeward",
+      "team": "latticeward",
+      "repo": "github.com/Emmanuel-webDev/LatticeWard-protocol",
+      "address": "0x9697a96058555b3a0c50b2338440c84b927cab29",
+      "status": "not_reproduced",
+      "reason": "the current public source did not rebuild to the deployed code (solc 0.8.24, 9 settings tried); the repository may have changed since deployment"
+    },
+    {
+      "name": "latticeward",
+      "team": "latticeward",
+      "repo": "github.com/Emmanuel-webDev/LatticeWard-protocol",
+      "address": "0xaede5a3b09c9bdc749297c39826c6dddaf311c5c",
+      "status": "not_reproduced",
+      "reason": "the current public source did not rebuild to the deployed code (solc 0.8.24, 9 settings tried); the repository may have changed since deployment"
+    },
+    {
+      "name": "zerohour",
+      "team": "zerohour",
+      "repo": "github.com/Nixon-CSE/zerohour",
+      "address": "0x81b12be5a2f4d7342bc329cdcc34ec02ed57f581",
+      "status": "not_reproduced",
+      "reason": "the current public source did not rebuild to the deployed code (solc 0.8.28, 9 settings tried); the repository may have changed since deployment"
+    },
+    {
+      "name": "zerohour",
+      "team": "zerohour",
+      "repo": "github.com/Nixon-CSE/zerohour",
+      "address": "0x3494389a2c3bc5ea6cc0749f23c6a864aee9c250",
+      "status": "not_reproduced",
+      "reason": "the current public source did not rebuild to the deployed code (solc 0.8.28, 9 settings tried); the repository may have changed since deployment"
+    },
+    {
+      "name": "zerohour",
+      "team": "zerohour",
+      "repo": "github.com/Nixon-CSE/zerohour",
+      "address": "0x5cf8c43c52483bf09f9a32d07a614250bd60f1aa",
+      "status": "not_reproduced",
+      "reason": "the current public source did not rebuild to the deployed code (solc 0.8.28, 9 settings tried); the repository may have changed since deployment"
+    },
+    {
+      "name": "qrow",
+      "team": "qrow",
+      "repo": "github.com/Terhemba10/qrow",
+      "address": "0xcf36b836872a0b277919eac1fb976722e32d824b",
+      "status": "not_reproduced",
+      "reason": "the current public source did not rebuild to the deployed code (solc 0.8.28, 9 settings tried); the repository may have changed since deployment"
+    },
+    {
+      "name": "pq-402",
+      "team": "pq-402",
+      "repo": "github.com/raldblox/pq-402",
+      "address": "0x496aaa4d585b97c8a26095d97af4bbfad473798c",
+      "status": "not_reproduced",
+      "reason": "the current public source did not rebuild to the deployed code (solc 0.8.28, 10 settings tried); the repository may have changed since deployment"
+    },
+    {
+      "name": "q-day-readiness-audit",
+      "team": "q-day-readiness-audit",
+      "repo": "github.com/apeirs/qday-readiness",
+      "address": "0xfcdd726e5caeb40df793560f3fbbdbc669f0354a",
+      "status": "not_reproduced",
+      "reason": "the current public source did not rebuild to the deployed code (solc 0.8.24, 10 settings tried); the repository may have changed since deployment"
+    },
+    {
+      "name": "sealed-disclosure",
+      "team": "sealed-disclosure",
+      "repo": "github.com/apeirs/sealed-disclosure",
+      "address": "0x56b6706d009db5357ee076e62c7c7e317e45c353",
+      "status": "not_reproduced",
+      "reason": "the current public source did not rebuild to the deployed code (solc 0.8.24, 10 settings tried); the repository may have changed since deployment"
+    },
+    {
+      "name": "fUSD (test token)",
+      "address": "0x97143B771D34ddb9130b807b135Ae675A5a963CA",
+      "status": "no_public_source",
+      "runtimeBytes": 1798,
+      "runtimeCodeHash": "0x61bd98f5187d250954281d853ceca82c389f9203356d5b27b5ba4a61048c1309"
+    },
+    {
+      "name": "fETH (test token)",
+      "address": "0x02292293c13880a26242690eb70a0e42B8E91c28",
+      "status": "no_public_source",
+      "runtimeBytes": 1798,
+      "runtimeCodeHash": "0xda783b9e94e7432fcf8633301f622c761b23017d42d31161559f88d0871be579"
+    },
+    {
+      "name": "fBTC (test token)",
+      "address": "0x4604e7E45b2ecdbfbDc157103f5B2b62cb16451A",
+      "status": "no_public_source",
+      "runtimeBytes": 1798,
+      "runtimeCodeHash": "0xd3be2c5dc17bcdc008ebe9ae7b65729b132a697f2973aaee5f0e713bf01d3c8c"
+    }
+  ],
+  "pqcCheckedAt": "2026-11-25"
+}

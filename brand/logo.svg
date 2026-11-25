@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 128" role="img" aria-label="Assay">
+  <title>Assay</title>
+  <rect width="400" height="128" rx="20" fill="#0E1726"/>
+  <g transform="translate(20,16)">
+    <polygon points="28,4 68,4 92,28 92,68 68,92 28,92 4,68 4,28" fill="#0E1726" stroke="#E8B339" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M27 50 L42 65 L70 33" fill="none" stroke="#E8B339" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="136" y="82" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="10" fill="#F6F3EC">ASSAY</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Assay mark">
+  <title>Assay</title>
+  <!-- Hallmark cartouche: the octagonal punch an assay office stamps on tested metal -->
+  <polygon points="28,4 68,4 92,28 92,68 68,92 28,92 4,68 4,28" fill="#0E1726" stroke="#E8B339" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="31,12 65,12 84,31 84,65 65,84 31,84 12,65 12,31" fill="none" stroke="#E8B339" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- The check: source matches bytecode -->
+  <path d="M27 50 L42 65 L70 33" fill="none" stroke="#E8B339" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,34 @@
+{
+  "network": "qorechain-diana",
+  "evmChainId": 9800,
+  "NaiveRegistry": {
+    "address": "0x93A5d92AD47C6364eda623A6473A852BF6C63Ffc",
+    "deployTx": "4BB5C261EAAFA82F19F1633907A390F6750D22D5244FDBEEC349183F6E5539C3",
+    "blockNumber": "10718947",
+    "deployer": "0xF96398c21a48c00AB4aB36410ceddDde8b1942D0",
+    "deployerAccount": "qor1l93e3ss6frqq4d9txeqsemwam693jsks4l82r4",
+    "via": "MsgExecuteEVM",
+    "args": []
+  },
+  "AssayRegistry": {
+    "address": "0x23f35f7923CE63F9A67cdC4443d1Bc9e3Bea82d5",
+    "deployTx": "AD2BB447C62D050572B03163300EAA83F01CB4AF8FB4AE2D8DC67A5CA7309909",
+    "deployer": "0xF96398c21a48c00AB4aB36410ceddDde8b1942D0",
+    "deployerAccount": "qor1l93e3ss6frqq4d9txeqsemwam693jsks4l82r4",
+    "via": "MsgExecuteEVM",
+    "args": [
+      "0xF96398c21a48c00AB4aB36410ceddDde8b1942D0",
+      "0xF96398c21a48c00AB4aB36410ceddDde8b1942D0"
+    ]
+  },
+  "QoreChainHybridHolderGuard": {
+    "address": "0xE750A3F49186e3deA84F1cd88879DBD4BCE747e6",
+    "deployTx": "79A67791067C1AC944423DED07D3C1E3CE52008E6A4CACB763134E479DE999DA",
+    "deployer": "0xF96398c21a48c00AB4aB36410ceddDde8b1942D0",
+    "deployerAccount": "qor1l93e3ss6frqq4d9txeqsemwam693jsks4l82r4",
+    "via": "MsgExecuteEVM",
+    "args": [
+      "0xF96398c21a48c00AB4aB36410ceddDde8b1942D0"
+    ]
+  }
+}

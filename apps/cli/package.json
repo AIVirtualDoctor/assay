@@ -1,0 +1,25 @@
+{
+  "name": "@assay/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Assay CLI: verify a contract, sign an attestation, publish it.",
+  "bin": { "assay": "./src/main.ts" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@assay/core": "workspace:*",
+    "@qorechain/pqc": "0.2.3",
+    "@qorechain/sdk": "0.14.0",
+    "viem": "2.58.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.1"
+  }
+}

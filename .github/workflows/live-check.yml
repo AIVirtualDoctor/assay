@@ -1,0 +1,61 @@
+name: Live check
+
+# Re-runs the two attested verifications against qorechain-diana: recompiles each committed bundle,
+# compares it with the live code, and requires an active attestation on chain that agrees.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: assay check --require-attestation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ASSAY_SOLC_CACHE: ${{ github.workspace }}/.solc-cache
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Cache compilers
+        uses: actions/cache@v4
+        with:
+          path: .solc-cache
+          key: solc-live-${{ runner.os }}-v1
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Check the registry and the Asset Kit guard
+        shell: bash
+        run: |
+          # Exit 3 is a real disagreement and fails at once. Other failures (network, RPC) get two retries.
+          check() {
+            for attempt in 1 2 3; do
+              pnpm assay check --address "$1" --bundle "$2" --require-attestation && return 0
+              code=$?
+              [ "$code" -eq 3 ] && { echo "::error::$1 does not agree with its bundle or its attestation"; return 3; }
+              echo "attempt $attempt failed with exit $code; retrying in 30 s"
+              sleep 30
+            done
+            echo "::error::$1 could not be checked (network or RPC)"
+            return 1
+          }
+          check 0x23f35f7923CE63F9A67cdC4443d1Bc9e3Bea82d5 examples/assay-registry.bundle.json
+          check 0xE750A3F49186e3deA84F1cd88879DBD4BCE747e6 examples/asset-kit-guard/bundle.json
+
+      - name: Attestation status
+        if: always()
+        run: |
+          pnpm assay status --address 0x23f35f7923CE63F9A67cdC4443d1Bc9e3Bea82d5
+          pnpm assay status --address 0xE750A3F49186e3deA84F1cd88879DBD4BCE747e6

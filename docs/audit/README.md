@@ -1,4 +1,8 @@
 # Audit reports
 
-The two dated QCAI reports go here as `stage-1.pdf` and `stage-2.pdf`. None has been produced yet.
+The dated QCAI reports for `packages/registry/contracts/AssayRegistry.sol`, run with the "Ethereum (EVM/Solidity)" setting.
+
+- `stage-1-2026-11-25.pdf`: stage 1.
+- Stage 2: pending.
+
 Findings and their outcomes are tracked in [../AUDIT.md](../AUDIT.md).

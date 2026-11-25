@@ -48,7 +48,7 @@ Built for Build Before Q-Day: The QoreChain Developer Fest, Post-Quantum dApp ca
 | Badge | `GET /badge/<address>.svg`, re-read on every request. The badge at the top is `AssayRegistry`'s, exported on 25 Nov 2026 |
 | Hosted demo | Static read-only build is ready (`build:snapshot`); not hosted yet |
 | Scoped window, relayer rule | The window admitted the registry call and refused an out-of-scope one; the relayer rule lists only three registry functions (see below) |
-| QCAI audit | **Not run yet.** See [docs/AUDIT.md](docs/AUDIT.md) |
+| QCAI audit | Stage 1 done 25 Nov (85/100, 4 findings, no contract change needed); stage 2 pending. See [docs/AUDIT.md](docs/AUDIT.md) |
 
 ## What it does
 
@@ -97,7 +97,7 @@ The full analysis is in [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md).
 |---|---|
 | `pqcVerify` | [`AssayRegistry.sol`](packages/registry/contracts/AssayRegistry.sol), `_requireSignature`. Deployed at `0x23f35f7923CE63F9A67cdC4443d1Bc9e3Bea82d5`; first attestation `0xecbdcd99…9694` |
 | Scoped EVM window | [`scripts/window.ts`](packages/registry/scripts/window.ts) `scoped`, limited to the registry. Opened in `9342A8CF…ECE7`; the attestation above went through it and an out-of-scope call was refused |
-| Two-stage QCAI audit | [docs/AUDIT.md](docs/AUDIT.md). Not run yet |
+| Two-stage QCAI audit | Stage 1: [report](docs/audit/stage-1-2026-11-25.pdf), findings mapped in [docs/AUDIT.md](docs/AUDIT.md). Stage 2 pending |
 | Hardhat tests | `pnpm --filter @assay/registry test`: unit, fuzz, invariant and end-to-end |
 
 ## Testnet addresses

@@ -84,6 +84,11 @@ code, .mono { font-family: var(--mono); font-size: 13px; }
 /* ---------- Icons ---------- */
 .icon { width: 1.1em; height: 1.1em; flex: none; vertical-align: -0.18em; }
 
+/* ---------- Skip link ---------- */
+.skip { position: absolute; left: 12px; top: -60px; z-index: 80; background: var(--gold-grad); color: #1a1305; font-weight: 700; padding: 8px 14px; border-radius: 10px; text-decoration: none; }
+.skip:focus { top: 12px; }
+main:focus { outline: none; }
+
 /* ---------- Header ---------- */
 .top {
   position: sticky; top: 0; z-index: 30;

@@ -33,9 +33,12 @@ export const ACCOUNTS = [
 /** `cosmos` hashes open on the explorer; EVM hashes are shown to copy. */
 export const EVIDENCE: { what: string; tx: string; cosmos: boolean; result: string }[] = [
   { what: "AssayRegistry created through MsgExecuteEVM", tx: deployments.AssayRegistry.deployTx, cosmos: true, result: "owner() = the project account" },
+  { what: "ML-DSA-87 key registered with proof of possession: project account", tx: "7D1D942902D84A8B76A35A84FE12164F41D20E96D6F6E88E516870DD37BA8D72", cosmos: true, result: "MsgRegisterPQCKey; pqcKeyStatus reads this key for every signature check" },
+  { what: "ML-DSA-87 key registered with proof of possession: verifier", tx: "9A16D8F2F57E99FE44922FEDCD15E06655931397EAEBCC07E97B025CE24D10DC", cosmos: true, result: "Registered; the verifier's transactions carry hybrid signatures" },
   { what: "Owner-signed setVerifier through the smart account", tx: "9A9D41D1E0C7986701490F503D1C662414226EC5DBCFFC3E9C1F3F6225F70E3B", cosmos: true, result: "Verifier added; pqcVerify checked the owner's ML-DSA-87 signature" },
   { what: "Scoped EVM window, allowed target = AssayRegistry only", tx: "9342A8CFD3D7E01A92B8D8431596E0638D9D052EA9AEF8F1EF4DDA244BC3ECE7", cosmos: true, result: "An out-of-scope call through it was refused" },
   { what: "First attestation (the registry attests itself), through the scoped window", tx: "0xecbdcd994a33a29a3ab0b72626ac3dbe2977518ef3bccb55e30cf24592929694", cosmos: false, result: "Active, exact_match; pqcVerify and pqcKeyStatus checked on chain" },
+  { what: "The same attestation, native side of the EVM transaction", tx: "C7EF8215FB41AAEBF85154B9357AB862A48E1AD6DD4A4577EAE9C37D138FD04B", cosmos: true, result: "Opens on the explorer" },
   { what: "Asset Kit guard attested through the smart account", tx: "C8367CD4291DE7894158F8CBB48F0B2CD8B122C2569FDB8CC56723323E79578A", cosmos: true, result: "Active, exact_match" },
   { what: "Publisher revokes the guard attestation (ML-DSA-87)", tx: "DFF132D1275969BE21F7A216E044E816AA2C5EB08DF60658F358FAE5C48644AC", cosmos: true, result: "statusOf: revoked" },
   { what: "Guard attested again (next nonce)", tx: "230358A7BE481AA952DD5C4FC42099C2CB8C49D063864BE44D93A79A5F068ED6", cosmos: true, result: "Active; assay check --require-attestation exits 0" },

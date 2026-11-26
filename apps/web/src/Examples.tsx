@@ -54,7 +54,7 @@ function Example({ n, title, children, term, actions }: { n: number; title: stri
 export function Examples() {
   return (
     <>
-      <SectionHead eyebrow="Worked examples" icon="terminal" title="See it work, with real output" lead="Every block below is real output from the command shown, run against qorechain-diana on 26 November 2026. You can run the same commands from a fresh clone." />
+      <SectionHead eyebrow="Worked examples" icon="terminal" title="See it work, with real output" lead="Every block below is real output from the command shown, run against qorechain-diana on 26 November 2026. Examples 1, 4 and 5 run as shown from a fresh clone. Example 2 uses a copy of the registry's build input with one line edited, and example 3 needs the contract addresses listed on the Project page." />
 
       <Example
         n={1}
@@ -86,7 +86,7 @@ export function Examples() {
       <Example
         n={3}
         title="A stolen classical key cannot forge or withdraw an attestation"
-        term={<Terminal title="leaked-key demo (eth_call against the deployed contracts)" command="cd packages/registry && ASSAY_DEMO_LIVE=1 ASSAY_REGISTRY_ADDRESS=… ASSAY_NAIVE_ADDRESS=… pnpm exec tsx scripts/leaked-key-demo.ts" output={LEAK} />}
+        term={<Terminal title="leaked-key demo (eth_call against the deployed contracts)" command="cd packages/registry && ASSAY_DEMO_LIVE=1 ASSAY_REGISTRY_ADDRESS=0x23f35f7923CE63F9A67cdC4443d1Bc9e3Bea82d5 ASSAY_NAIVE_ADDRESS=0x93A5d92AD47C6364eda623A6473A852BF6C63Ffc ASSAY_DEMO_TARGET=0x23f35f7923CE63F9A67cdC4443d1Bc9e3Bea82d5 ASSAY_DEMO_PUBLISHER=0xF96398c21a48c00AB4aB36410ceddDde8b1942D0 ASSAY_DEMO_VERIFIER=0x3085b473fcf54B4BEFb569FeEF48EC018CdA1b05 pnpm exec tsx scripts/leaked-key-demo.ts" output={LEAK} />}
         actions={<a className="button ghost" href="#/docs/threat-model"><Icon name="lock" />Threat model</a>}
       >
         <p>The attacker holds the publisher's secp256k1 key. Against <code>NaiveRegistry</code>, a control that trusts <code>msg.sender</code>, the forged attestation and the forged revoke both go through.</p>

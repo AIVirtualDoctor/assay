@@ -73,15 +73,25 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
       d.showModal();
     } else if (!open && d.open) d.close();
   }, [open]);
+  const q = value.trim().toLowerCase();
+  const jumps = JUMPS.filter((j) => !q || j.label.toLowerCase().includes(q));
   const go = (e: FormEvent) => {
     e.preventDefault();
     const check = validateAddress(value.trim());
-    if (!check.valid) return setError("Enter a 0x or qor1 address.");
-    onClose();
-    window.location.hash = `/contract/${check.hex}`;
+    if (check.valid) {
+      onClose();
+      window.location.hash = `/contract/${check.hex}`;
+      return;
+    }
+    // Not an address: Enter opens the first matching page.
+    const first = /^(0x|qor1)/i.test(value.trim()) ? undefined : jumps[0];
+    if (first && q) {
+      onClose();
+      window.location.hash = first.href.slice(1);
+      return;
+    }
+    setError("Enter a 0x or qor1 address, or the name of a page.");
   };
-  const q = value.trim().toLowerCase();
-  const jumps = JUMPS.filter((j) => !q || j.label.toLowerCase().includes(q));
   return (
     <dialog ref={ref} className="palette" onClose={onClose} onClick={(e) => e.target === ref.current && onClose()} aria-label="Search">
       <div className="palette-box">
@@ -138,7 +148,7 @@ export function App() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setPalette(true);
-      }
+      } else if (e.key === "Escape") setMenu(false);
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
@@ -149,16 +159,27 @@ export function App() {
   const contract = /^\/contract\/(.+)$/.exec(path)?.[1];
   const doc = /^\/docs(?:\/([\w-]+))?(?:~([\w-]+))?$/.exec(path);
   let page;
-  if (contract) page = <ContractView key={contract} address={contract} config={config} />;
-  else if (path === "/submit") page = <Submit />;
-  else if (path === "/examples") page = <Examples />;
-  else if (path === "/demo") page = <Demo />;
-  else if (path === "/project") page = <Project config={config} />;
-  else if (doc) page = <Docs slug={doc[1] ?? "readme"} anchor={doc[2]} />;
+  let title = "See the source. Know who signed it.";
+  if (contract) { page = <ContractView key={contract} address={contract} config={config} />; title = `Contract ${contract.slice(0, 10)}…`; }
+  else if (path === "/submit") { page = <Submit />; title = "Verify a contract"; }
+  else if (path === "/examples") { page = <Examples />; title = "Worked examples"; }
+  else if (path === "/demo") { page = <Demo />; title = "Demo"; }
+  else if (path === "/project") { page = <Project config={config} />; title = "Project facts"; }
+  else if (doc) { page = <Docs slug={doc[1] ?? "readme"} anchor={doc[2]} />; title = "Docs"; }
   else page = <Home config={config} />;
+
+  // Each route sets the tab title and, after the first render, moves keyboard focus to the new page.
+  const first = useRef(true);
+  const mainRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    document.title = `Assay: ${title}`;
+    if (first.current) { first.current = false; return; }
+    if (!doc?.[2]) mainRef.current?.focus({ preventScroll: true });
+  }, [route]);
 
   return (
     <ToastProvider>
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
       <header className="top">
         <div className="wrap top-inner">
           <a className="brand" href="#/" aria-label="Assay home">
@@ -183,7 +204,7 @@ export function App() {
       {config && !config.registryDeployed && (
         <div className="banner"><div className="wrap"><span><strong>Registry not deployed yet.</strong> Verification works today. On-chain attestations start once AssayRegistry is on testnet.</span></div></div>
       )}
-      <main className="wrap">{page}</main>
+      <main className="wrap" id="main" ref={mainRef} tabIndex={-1}>{page}</main>
       <Footer />
     </ToastProvider>
   );

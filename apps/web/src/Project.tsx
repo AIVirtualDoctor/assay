@@ -51,7 +51,7 @@ export function Project({ config }: { config: Config | null }) {
               {CONTRACTS.map((c) => (
                 <tr key={c.address}>
                   <td><a href={`#/contract/${c.address}`}><strong>{c.name}</strong></a></td>
-                  <td><span className="row"><a className="mono" href={explorerAddress(c.address)} {...ext}>{short(c.address)}</a><Copy value={c.address} /></span></td>
+                  <td><span className="row"><a className="mono" href={explorerAddress(c.address)} {...ext}>{short(c.address)}</a><Copy value={c.address} what={`${c.name} address`} /></span></td>
                   <td><a className="mono" href={explorerTx(c.deployTx)} {...ext}>{c.deployTx.slice(0, 8)}…{c.deployTx.slice(-4)}</a></td>
                   <td className="muted small">{c.role}. Created through <code>{c.via}</code>.</td>
                 </tr>
@@ -71,7 +71,7 @@ export function Project({ config }: { config: Config | null }) {
                 <tr key={a.evm}>
                   <td className="small">{a.role}</td>
                   <td className="mono small">{a.qor ? <a href={explorerAddress(a.qor)} {...ext}>{short(a.qor)}</a> : "–"}</td>
-                  <td><span className="row"><span className="mono small">{short(a.evm)}</span><Copy value={a.evm} /></span></td>
+                  <td><span className="row"><span className="mono small">{short(a.evm)}</span><Copy value={a.evm} what="EVM address" /></span></td>
                 </tr>
               ))}
             </tbody>
@@ -88,7 +88,7 @@ export function Project({ config }: { config: Config | null }) {
               {EVIDENCE.map((e) => (
                 <tr key={e.tx}>
                   <td>{e.what}</td>
-                  <td>{e.cosmos ? <a className="mono small" href={explorerTx(e.tx)} {...ext}>{e.tx.slice(0, 8)}…{e.tx.slice(-4)}</a> : <span className="row"><span className="mono small" title={e.tx}>{short(e.tx)}</span><Copy value={e.tx} /></span>}</td>
+                  <td>{e.cosmos ? <a className="mono small" href={explorerTx(e.tx)} {...ext}>{e.tx.slice(0, 8)}…{e.tx.slice(-4)}</a> : <span className="row"><span className="mono small" title={e.tx}>{short(e.tx)}</span><Copy value={e.tx} what="transaction hash" /></span>}</td>
                   <td className="muted small">{e.result}</td>
                 </tr>
               ))}

@@ -34,19 +34,25 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 }
 export const useToast = () => useContext(ToastContext);
 
-export function Copy({ value, label = "Copy" }: { value: string; label?: string }) {
+export function Copy({ value, label = "Copy", what }: { value: string; label?: string; what?: string }) {
   const [done, setDone] = useState(false);
   const toast = useToast();
   return (
     <button
       type="button"
       className="ghost small"
+      aria-label={what ? `${label} ${what}` : undefined}
       onClick={() => {
-        void navigator.clipboard?.writeText(value).then(() => {
-          setDone(true);
-          toast("Copied to clipboard");
-          setTimeout(() => setDone(false), 1500);
-        });
+        const clip = navigator.clipboard;
+        if (!clip) return toast("Copying is not available here");
+        clip.writeText(value).then(
+          () => {
+            setDone(true);
+            toast("Copied to clipboard");
+            setTimeout(() => setDone(false), 1500);
+          },
+          () => toast("Could not copy: the browser refused"),
+        );
       }}
     >
       <Icon name={done ? "check" : "copy"} />

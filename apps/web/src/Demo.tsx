@@ -20,7 +20,7 @@ export function Demo() {
         {DEMO_VIDEO_ID ? (
           <iframe src={`https://www.youtube-nocookie.com/embed/${DEMO_VIDEO_ID}`} title="Assay demo video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
         ) : (
-          <div className="soon"><Icon name="play" /> The demo video is linked on the project page of the fest. Until then, try the walkthrough below on the live testnet.</div>
+          <div className="soon"><Icon name="play" /> The demo video is linked from Assay's fest project page. The walkthrough below uses the same live testnet data.</div>
         )}
       </div>
 

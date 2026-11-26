@@ -89,24 +89,36 @@ export function headings(source: string): Heading[] {
 
 function inline(text: string, links: LinkResolver, key = "i"): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /(`[^`]+`)|(!\[[^\]]*\]\([^)\s]+\))|(\[(?:[^\]]|\][^(])*\]\([^)\s]+\))|(\*\*[^*]+\*\*)|(\*[^*\s][^*]*\*|_[^_\s][^_]*_)/g;
+  // Order matters: escapes, code, a linked image (README badges), images, links, bare https URLs, bold, italics.
+  const re = /(\\[\\`*_[\]()#|!<>-])|(`[^`]+`)|(\[!\[[^\]]*\]\([^)\s]+\)\]\([^)\s]+\))|(!\[[^\]]*\]\([^)\s]+\))|(\[(?:[^\]]|\][^(])*\]\([^)\s]+\))|(https:\/\/[^\s<>()]*[^\s<>().,;:'"])|(\*\*[^*]+\*\*)|(\*[^*\s][^*]*\*|_[^_\s][^_]*_)/g;
+  const external = (href: string) => (/^https?:/.test(href) ? { target: "_blank", rel: "noreferrer noopener" } : {});
   let last = 0;
   let n = 0;
   for (const m of text.matchAll(re)) {
     if (m.index! > last) out.push(text.slice(last, m.index));
     const t = m[0];
     const k = `${key}-${n++}`;
-    if (m[1]) out.push(<code key={k}>{t.slice(1, -1)}</code>);
-    else if (m[2]) {
+    if (m[1]) out.push(t.slice(1));
+    else if (m[2]) out.push(<code key={k}>{t.slice(1, -1)}</code>);
+    else if (m[3]) {
+      const lm = /^\[!\[([^\]]*)\]\(([^)\s]+)\)\]\(([^)\s]+)\)$/.exec(t)!;
+      const src = links.image(lm[2]!);
+      const href = links.href(lm[3]!);
+      const img = src ? <img src={src} alt={lm[1]} loading="lazy" /> : lm[1];
+      out.push(href ? <a key={k} href={href} {...external(href)}>{img}</a> : <span key={k}>{img}</span>);
+    } else if (m[4]) {
       const im = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(t)!;
       const src = links.image(im[2]!);
       if (src) out.push(<img key={k} src={src} alt={im[1]} loading="lazy" />);
-    } else if (m[3]) {
+    } else if (m[5]) {
       const lm = /^\[([\s\S]*)\]\(([^)\s]+)\)$/.exec(t)!;
       const href = links.href(lm[2]!);
       const body = inline(lm[1]!, links, k);
-      out.push(href ? <a key={k} href={href} {...(/^https?:/.test(href) ? { target: "_blank", rel: "noreferrer noopener" } : {})}>{body}</a> : <span key={k}>{body}</span>);
-    } else if (m[4]) out.push(<strong key={k}>{inline(t.slice(2, -2), links, k)}</strong>);
+      out.push(href ? <a key={k} href={href} {...external(href)}>{body}</a> : <span key={k}>{body}</span>);
+    } else if (m[6]) {
+      const href = links.href(t);
+      out.push(href ? <a key={k} href={href} {...external(href)}>{t}</a> : t);
+    } else if (m[7]) out.push(<strong key={k}>{inline(t.slice(2, -2), links, k)}</strong>);
     else out.push(<em key={k}>{inline(t.slice(1, -1), links, k)}</em>);
     last = m.index! + t.length;
   }

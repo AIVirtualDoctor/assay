@@ -61,8 +61,9 @@ Built for Build Before Q-Day: The QoreChain Developer Fest, Post-Quantum dApp ca
    - `match`: the executable code is identical, the metadata differs.
    - Immutables, library links and constructor arguments are handled.
 2. **Attest.** The publisher signs the result with the ML-DSA-87 key registered to their account, in
-   the CLI or in QoreX. `AssayRegistry` reads that key with `pqcKeyStatus` and checks the signature
-   with `pqcVerify`.
+   the CLI. The web app also has a QoreX signing path, for wallet builds that can sign messages; the
+   attestations on testnet were signed with the CLI. `AssayRegistry` reads that key with `pqcKeyStatus`
+   and checks the signature with `pqcVerify`.
 3. **Look up.** A public page shows the source, ABI, compiler settings, crypto inventory and who
    signed. The page re-checks the live code hash on every load, and says when the address is a proxy.
 4. **Re-check.** `assay check` recompiles a published bundle and compares it with the live code and with
@@ -109,7 +110,7 @@ Network `qorechain-diana`, EVM chain id 9800.
 
 | Role | Address |
 |---|---|
-| Project account: registry owner, publisher, first verifier; signs in QoreX | `qor1l93e3ss6frqq4d9txeqsemwam693jsks4l82r4` (EVM `0xF96398c21a48c00AB4aB36410ceddDde8b1942D0`) |
+| Project account: registry owner, publisher, first verifier; the account QoreX shows | `qor1l93e3ss6frqq4d9txeqsemwam693jsks4l82r4` (EVM `0xF96398c21a48c00AB4aB36410ceddDde8b1942D0`) |
 | Verifier that submits through the scoped EVM window (m/44'/60' account of the same phrase) | `qor1xzzmgulu7495hma4d8lw7j8vqxxd5xc9egjlep` (EVM `0x3085b473fcf54B4BEFb569FeEF48EC018CdA1b05`) |
 | `AssayRegistry` | [`0x23f35f7923CE63F9A67cdC4443d1Bc9e3Bea82d5`](https://explore.qore.network/address/0x23f35f7923CE63F9A67cdC4443d1Bc9e3Bea82d5), deploy tx `AD2BB447…9909` |
 | `NaiveRegistry` (control for the leaked-key demo) | `0x93A5d92AD47C6364eda623A6473A852BF6C63Ffc`, deploy tx `4BB5C261…39C3` |
@@ -236,7 +237,7 @@ public README and `HallmarkRegistry.sol`, re-read on 25 Nov 2026 (the README is 
 | Who writes a record | A verifier account submits; each attestation carries the **publisher's** ML-DSA-87 signature | One verifier account records results |
 | On-chain PQC check | `pqcVerify` on every `attest`, `revoke` and `setVerifier`, over the message-signing v1 bytes; `pqcKeyStatus` for the signer's key | `pqcKeyStatus` on `claim` (the deployer must hold a registered ML-DSA-87 key); no `pqcVerify` call |
 | Publishers per contract | Several, each revocable with a new signature | One record, plus one claim by the deployer |
-| Signing | CLI with the account's key, or QoreX in the browser | QoreX for claims |
+| Signing | CLI with the account's key (used on testnet); a QoreX path for wallet builds that sign messages | QoreX for claims |
 | Owner on a QoreX (coin-118) account | The owner deploys and signs `setVerifier` through `MsgExecuteEVM` with linked keys (done on chain, see above) | Its README says the owner functions are unreachable from QoreX for now |
 | AI access | MCP tools `get_verification`, `list_attestations` | Not listed |
 | Crypto inventory | CycloneDX CBOM per verified contract (QoreScan) | Report of which PQC precompiles the code calls |
@@ -244,7 +245,7 @@ public README and `HallmarkRegistry.sol`, re-read on 25 Nov 2026 (the README is 
 | Proxy detection | EIP-1967 (implementation, beacon), EIP-1822, EIP-1167 | Yes |
 | README badge | `/badge/<address>.svg` | Yes |
 | The other registry | Contract pages, `assay status` and MCP `get_verification` also show Hallmark's record for the address, read-only from its registry (`hallmarkOf`, `isCurrent`, `claimOf`), labelled as Hallmark's | |
-| Features Assay does not have | | CLI on npm, hosted web app (Assay's static demo is built but not hosted yet) |
+| Features Assay does not have | | CLI on npm, hosted web app with verification (Assay's hosted demo is read-only) |
 
 ## Quick start
 

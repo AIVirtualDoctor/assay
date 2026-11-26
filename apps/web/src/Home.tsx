@@ -25,7 +25,7 @@ function pqcCell(p: FestChecks["contracts"][number]["pqc"]): string {
 const STEPS: { title: string; body: string }[] = [
   { title: "Compile", body: "Submit the exact compiler input. Assay recompiles it with an official, checksum-verified solc." },
   { title: "Compare", body: "The output is compared with the code on chain: exact match (metadata too) or code match. Immutables and libraries are handled." },
-  { title: "Sign", body: "The publisher signs the result with the ML-DSA-87 key registered to their account, in QoreX or the CLI." },
+  { title: "Sign", body: "The publisher signs the result with the ML-DSA-87 key registered to their account, from the CLI. A QoreX path is built in for wallets that can sign messages." },
   { title: "Record", body: "AssayRegistry reads the key with pqcKeyStatus and checks the signature with pqcVerify before it records anything." },
 ];
 
@@ -147,12 +147,15 @@ export function Home({ config }: { config: Config | null }) {
       </div>
 
       {stats ? (
+        <>
         <dl className="stats">
           <div className="scroll-in"><dt><Icon name="check" />Verified contracts</dt><dd><Counter value={stats.total} /></dd></div>
           <div className="scroll-in"><dt><Icon name="badge" />Exact matches</dt><dd><Counter value={stats.exact} /></dd></div>
           <div className="scroll-in"><dt><Icon name="layers" />Code matches</dt><dd><Counter value={stats.partial} /></dd></div>
-          <div className="scroll-in"><dt><Icon name="users" />Fest contracts checked</dt><dd>{fest ? <Counter value={fest.contracts.length} /> : "–"}</dd></div>
+          <div className="scroll-in" title="Other teams' contracts re-checked from their public repositories (see the table below)"><dt><Icon name="users" />Fest contracts checked</dt><dd>{fest ? <Counter value={fest.contracts.length} /> : "–"}</dd></div>
         </dl>
+        <p className="muted small" style={{ margin: "-8px 0 0" }}>Verified contracts include Assay's own two (the registry and the Asset Kit guard); the rest are other teams' contracts, re-checked in the table below.</p>
+        </>
       ) : !error && <div className="stats">{[0, 1, 2, 3].map((i) => <div key={i}><Skeleton h={14} w="60%" /><div style={{ height: 10 }} /><Skeleton h={30} w="40%" /></div>)}</div>}
 
       <section className="section">

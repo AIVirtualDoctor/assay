@@ -55,7 +55,8 @@ export function Docs({ slug, anchor }: { slug: string; anchor?: string }) {
 
   useEffect(() => {
     if (!anchor) return;
-    document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(anchor)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }, [anchor, slug]);
 
   return (

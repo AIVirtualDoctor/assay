@@ -77,7 +77,10 @@ export function createApp(deps: AppDeps) {
   const hits = new Map<string, { start: number; n: number }>();
 
   const app = new Hono();
-  app.use("*", cors({ origin: deps.corsOrigin ?? "*", allowMethods: ["GET", "POST", "OPTIONS"], allowHeaders: ["content-type"] }));
+  // By default only pages served from this machine may call the API, so a website open in the same browser
+  // cannot use a local Assay to compile or read on its behalf. ASSAY_CORS_ORIGIN sets an explicit origin.
+  const localOnly = (origin: string) => (/^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/.test(origin) ? origin : null);
+  app.use("*", cors({ origin: deps.corsOrigin || localOnly, allowMethods: ["GET", "POST", "OPTIONS"], allowHeaders: ["content-type"] }));
 
   function limited(c: Context): boolean {
     const id = (deps.clientIpHeader && c.req.header(deps.clientIpHeader)) || "local";

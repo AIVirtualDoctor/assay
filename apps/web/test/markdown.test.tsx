@@ -40,6 +40,13 @@ describe("Markdown renderer for the docs pages", () => {
     expect(out).not.toContain("<img");
   });
 
+  it("renders a linked badge, backslash escapes and bare https URLs", () => {
+    const out = html("[![CI](https://x.org/b.svg)](https://x.org/ci) a \\* star and see https://example.org/page.");
+    expect(out).toContain('<a href="https://x.org/ci" target="_blank" rel="noreferrer noopener"><img src="https://x.org/b.svg" alt="CI" loading="lazy"/></a>');
+    expect(out).toContain("a * star");
+    expect(out).toContain('<a href="https://example.org/page" target="_blank" rel="noreferrer noopener">https://example.org/page</a>.');
+  });
+
   it("lists headings for the table of contents", () => {
     expect(headings("# Title\n\n## What it does\n\ntext\n\n### Details")).toEqual([
       { level: 1, text: "Title", id: "title" },

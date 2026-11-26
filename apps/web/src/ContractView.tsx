@@ -31,7 +31,7 @@ export function ContractView({ address, config }: { address: string; config: Con
   };
   useEffect(load, [address]);
 
-  if (notFound) return <section className="card empty"><Icon name="search" /><h1>No contract here</h1><p className="muted">There is no code at <span className="mono">{address}</span> on testnet.</p></section>;
+  if (notFound) return <section className="card empty"><Icon name="search" /><h1>No contract here</h1><p className="muted">Assay has no verified source for <span className="mono">{address}</span>, and the chain did not report code there. If testnet is unreachable right now, try again in a moment.</p></section>;
   if (error) return <section className="card"><h1>Could not load this contract</h1><p className="error" role="alert">{error}</p></section>;
   if (!page) return <Loading lines={5} />;
 
@@ -48,7 +48,7 @@ export function ContractView({ address, config }: { address: string; config: Con
               <h1>{v ? v.contract : "Unverified contract"}</h1>
               {v ? <MatchBadge status={v.status} /> : <span className="badge warn">Not verified</span>}
             </div>
-            <p className="mono addr">{page.address} <Copy value={page.address} /></p>
+            <p className="mono addr">{page.address} <Copy value={page.address} what="contract address" /></p>
             <p className="mono muted addr">{page.bech32}</p>
             {v && (
               <p className="row" style={{ marginTop: 10 }}>
@@ -62,7 +62,7 @@ export function ContractView({ address, config }: { address: string; config: Con
         </div>
         {v && page.live.codeMatchesVerified === false && <p className="notice bad" role="alert">The code at this address has changed since it was verified. The source below describes the old code.</p>}
         {v && page.live.codeMatchesVerified === null && <p className="notice">The chain could not be reached, so the live code was not re-checked.</p>}
-        {!v && <p>This address holds code, but nobody has submitted matching source. <a href={`#/submit?address=${page.address}`}>Verify it</a>.</p>}
+        {!v && <p>{page.live.hasCode === null ? "The chain could not be reached to read this address. " : "This address holds code. "}Nobody has submitted matching source to Assay. <a href={`#/submit?address=${page.address}`}>Verify it</a>.</p>}
         <ProxyNotice proxy={page.proxy} />
         <PqcUsageLine usage={page.pqcUsage} />
       </section>
@@ -92,15 +92,25 @@ export function ContractView({ address, config }: { address: string; config: Con
           <section className="card scroll-in">
             <div className="tabs" role="tablist" aria-label="Contract details">
               {(["source", "abi", "read", "cbom"] as Tab[]).map((t) => (
-                <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? "tab on" : "tab"} onClick={() => setTab(t)}>
+                <button key={t} type="button" role="tab" id={`tab-${t}`} aria-controls="tab-panel" aria-selected={tab === t} tabIndex={tab === t ? 0 : -1} className={tab === t ? "tab on" : "tab"} onClick={() => setTab(t)}
+                  onKeyDown={(e) => {
+                    const order: Tab[] = ["source", "abi", "read", "cbom"];
+                    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+                    if (!step) return;
+                    const next = order[(order.indexOf(t) + step + order.length) % order.length]!;
+                    setTab(next);
+                    document.getElementById(`tab-${next}`)?.focus();
+                  }}>
                   {{ source: "Source", abi: "ABI", read: "Read contract", cbom: "Crypto inventory" }[t]}
                 </button>
               ))}
             </div>
-            {tab === "source" && <SourceTab address={page.address} entry={v.file} />}
-            {tab === "abi" && <pre className="code"><code>{JSON.stringify(v.abi, null, 2)}</code></pre>}
-            {tab === "read" && <ReadTab address={page.address} fns={page.readFunctions} />}
-            {tab === "cbom" && <CbomTab address={page.address} available={v.hasCbom} />}
+            <div role="tabpanel" id="tab-panel" aria-labelledby={`tab-${tab}`}>
+              {tab === "source" && <SourceTab address={page.address} entry={v.file} />}
+              {tab === "abi" && <pre className="code"><code>{JSON.stringify(v.abi, null, 2)}</code></pre>}
+              {tab === "read" && <ReadTab address={page.address} fns={page.readFunctions} />}
+              {tab === "cbom" && <CbomTab address={page.address} available={v.hasCbom} />}
+            </div>
           </section>
         </>
       )}
@@ -208,9 +218,11 @@ function Attestations({ page, config, onChange }: { page: ContractPage; config: 
   return (
     <section className="card">
       <h2><Icon name="shield" /> Publisher attestations</h2>
-      {!registry && <p className="muted">AssayRegistry is not deployed yet, so nothing can be attested. This contract shows as <strong>verified, not attested</strong>.</p>}
+      {!config && <p className="muted" aria-busy="true">Reading the registry…</p>}
+      {config && !registry && <p className="muted">AssayRegistry is not deployed yet, so nothing can be attested. This contract shows as <strong>verified, not attested</strong>.</p>}
       {registry && readError && <p className="error" role="alert">Could not read the registry from the chain.</p>}
       {registry && list?.length === 0 && page.pendingAttestations.length === 0 && <p className="muted">Verified, not attested. No publisher has signed for this contract.</p>}
+      {registry && !list && !readError && <p className="muted" aria-busy="true">Reading attestations from the chain…</p>}
       {list?.map((a) => (
         <div className="attest" key={a.publisher}>
           <span className={`badge ${STATE_LABEL[a.state][1]}`}>{STATE_LABEL[a.state][0]}</span>
@@ -373,7 +385,7 @@ function CbomTab({ address, available }: { address: string; available: boolean }
   if (!available) return <p className="muted">No inventory was produced for this contract.</p>;
   if (error) return <p className="error" role="alert">{error}</p>;
   if (!data) return <p className="muted">Loading…</p>;
-  const download = URL.createObjectURL(new Blob([JSON.stringify(data.cbom, null, 2)], { type: "application/json" }));
+  const download = `data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(data.cbom, null, 2))}`;
   return (
     <>
       <p className="muted">Cryptography found in the verified source by QoreScan (CycloneDX 1.6). It lists what the source uses and is not a security review.</p>

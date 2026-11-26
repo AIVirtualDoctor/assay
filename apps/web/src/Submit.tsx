@@ -61,7 +61,12 @@ export function Submit() {
       setParsed(p);
       setFileName(f.name);
       setCompiler(p.compiler);
-      const list = Object.keys(p.sources).filter((u) => !/(^|\/)(node_modules|lib|@openzeppelin|forge-std)\//.test(u) && !u.startsWith("@"));
+      // Default to the project's own contract: skip dependencies (npm/, node_modules/, lib/, @scope/, forge-std),
+      // tests, mocks and scripts. The user can still pick any unit.
+      const dependency = (u: string) => /(^|\/)(node_modules|lib|npm|@openzeppelin|forge-std[^/]*)\//.test(u) || u.startsWith("@");
+      const auxiliary = (u: string) => /(^|\/)(tests?|mocks?|scripts?|demo)\//i.test(u) || /\.(t|s)\.sol$/.test(u);
+      const all = Object.keys(p.sources);
+      const list = [...all.filter((u) => !dependency(u) && !auxiliary(u)), ...all.filter((u) => !dependency(u))];
       const first = list[0] ?? Object.keys(p.sources)[0] ?? "";
       setFile(first);
       setContract(contractsIn(p.sources[first]?.content ?? "").at(-1) ?? "");

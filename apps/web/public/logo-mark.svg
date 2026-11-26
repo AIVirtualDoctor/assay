@@ -1,8 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Assay mark">
   <title>Assay</title>
-  <!-- Hallmark cartouche: the octagonal punch an assay office stamps on tested metal -->
-  <polygon points="28,4 68,4 92,28 92,68 68,92 28,92 4,68 4,28" fill="#0E1726" stroke="#E8B339" stroke-width="4" stroke-linejoin="round"/>
-  <polygon points="31,12 65,12 84,31 84,65 65,84 31,84 12,65 12,31" fill="none" stroke="#E8B339" stroke-opacity="0.35" stroke-width="1.5"/>
+  <defs>
+    <linearGradient id="assay-gold" x1="12" y1="6" x2="84" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8DC8C"/>
+      <stop offset="0.5" stop-color="#E8B339"/>
+      <stop offset="1" stop-color="#B07F22"/>
+    </linearGradient>
+    <linearGradient id="assay-core" x1="20" y1="14" x2="76" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16233A"/>
+      <stop offset="1" stop-color="#0A1220"/>
+    </linearGradient>
+  </defs>
+  <!-- The hallmark: the octagonal punch an assay office stamps on tested metal -->
+  <polygon points="29,3 67,3 93,29 93,67 67,93 29,93 3,67 3,29" fill="url(#assay-gold)"/>
+  <polygon points="31.5,9 64.5,9 87,31.5 87,64.5 64.5,87 31.5,87 9,64.5 9,31.5" fill="url(#assay-core)"/>
+  <!-- Lattice: a quiet nod to lattice-based (post-quantum) signatures -->
+  <g stroke="#E8B339" stroke-opacity="0.14" stroke-width="1">
+    <path d="M20 34 L76 34 M16 48 L80 48 M20 62 L76 62 M34 18 L34 78 M48 14 L48 82 M62 18 L62 78"/>
+  </g>
+  <polygon points="33,14.5 63,14.5 81.5,33 81.5,63 63,81.5 33,81.5 14.5,63 14.5,33" fill="none" stroke="url(#assay-gold)" stroke-opacity="0.55" stroke-width="1.5"/>
   <!-- The check: source matches bytecode -->
-  <path d="M27 50 L42 65 L70 33" fill="none" stroke="#E8B339" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28.5 49.5 L42 63 L68.5 34.5" fill="none" stroke="url(#assay-gold)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

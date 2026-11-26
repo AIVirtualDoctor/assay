@@ -1,9 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 128" role="img" aria-label="Assay">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 128" role="img" aria-label="Assay">
   <title>Assay</title>
-  <rect width="400" height="128" rx="20" fill="#0E1726"/>
-  <g transform="translate(20,16)">
-    <polygon points="28,4 68,4 92,28 92,68 68,92 28,92 4,68 4,28" fill="#0E1726" stroke="#E8B339" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M27 50 L42 65 L70 33" fill="none" stroke="#E8B339" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="lg-gold" x1="12" y1="6" x2="84" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8DC8C"/><stop offset="0.5" stop-color="#E8B339"/><stop offset="1" stop-color="#B07F22"/>
+    </linearGradient>
+    <linearGradient id="lg-core" x1="20" y1="14" x2="76" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16233A"/><stop offset="1" stop-color="#0A1220"/>
+    </linearGradient>
+    <linearGradient id="lg-word" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E3D3"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="128" rx="24" fill="#0A1220"/>
+  <g transform="translate(18,16)">
+    <polygon points="29,3 67,3 93,29 93,67 67,93 29,93 3,67 3,29" fill="url(#lg-gold)"/>
+    <polygon points="31.5,9 64.5,9 87,31.5 87,64.5 64.5,87 31.5,87 9,64.5 9,31.5" fill="url(#lg-core)"/>
+    <g stroke="#E8B339" stroke-opacity="0.14" stroke-width="1"><path d="M20 34 L76 34 M16 48 L80 48 M20 62 L76 62 M34 18 L34 78 M48 14 L48 82 M62 18 L62 78"/></g>
+    <polygon points="33,14.5 63,14.5 81.5,33 81.5,63 63,81.5 33,81.5 14.5,63 14.5,33" fill="none" stroke="url(#lg-gold)" stroke-opacity="0.55" stroke-width="1.5"/>
+    <path d="M28.5 49.5 L42 63 L68.5 34.5" fill="none" stroke="url(#lg-gold)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="136" y="82" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="10" fill="#F6F3EC">ASSAY</text>
+  <text x="136" y="80" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="12" fill="url(#lg-word)">ASSAY</text>
+  <rect x="139" y="94" width="40" height="4" rx="2" fill="#E8B339"/>
 </svg>

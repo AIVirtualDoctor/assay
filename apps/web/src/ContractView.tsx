@@ -4,7 +4,8 @@ import { TESTNET, createChainReader, readAttestations, type AttestationView } fr
 import { HALLMARK_REPO, safeHttpsUrl } from "@assay/core/browser";
 import { READ_ONLY_MESSAGE, SNAPSHOT, api, badgeUrl, ApiError, type AbiFn, type CbomResponse, type Config, type ContractPage, type SourceResponse } from "./api.ts";
 import { FlowError, cliFallback, signAttestationInWallet, type WalletLike } from "./attest-flow.ts";
-import { Copy, Field, MatchBadge, short } from "./ui.tsx";
+import { Icon } from "./icons.tsx";
+import { Copy, Field, Loading, MatchBadge, Seal, short } from "./ui.tsx";
 
 const chain = createChainReader(TESTNET.evmRpc);
 type Tab = "source" | "abi" | "read" | "cbom";
@@ -30,20 +31,35 @@ export function ContractView({ address, config }: { address: string; config: Con
   };
   useEffect(load, [address]);
 
-  if (notFound) return <section className="card"><h1>No contract here</h1><p className="muted">There is no code at <span className="mono">{address}</span> on testnet.</p></section>;
+  if (notFound) return <section className="card empty"><Icon name="search" /><h1>No contract here</h1><p className="muted">There is no code at <span className="mono">{address}</span> on testnet.</p></section>;
   if (error) return <section className="card"><h1>Could not load this contract</h1><p className="error" role="alert">{error}</p></section>;
-  if (!page) return <p className="muted pad">Loading…</p>;
+  if (!page) return <Loading lines={5} />;
 
   const v = page.verified;
   return (
     <>
-      <section className="card head">
-        <div className="head-row">
-          <h1>{v ? v.contract : "Unverified contract"}</h1>
-          {v ? <MatchBadge status={v.status} /> : <span className="badge warn">Not verified</span>}
+      <section className="card ring head reveal">
+        <div className="contract-head">
+          <span className={v?.status === "exact_match" ? "seal-wrap ink" : "seal-wrap"}>
+            <Seal size={92} mode={v ? "stamp" : "static"} />
+          </span>
+          <div>
+            <div className="head-row">
+              <h1>{v ? v.contract : "Unverified contract"}</h1>
+              {v ? <MatchBadge status={v.status} /> : <span className="badge warn">Not verified</span>}
+            </div>
+            <p className="mono addr">{page.address} <Copy value={page.address} /></p>
+            <p className="mono muted addr">{page.bech32}</p>
+            {v && (
+              <p className="row" style={{ marginTop: 10 }}>
+                <span className="chip"><Icon name="cpu" />solc {v.compiler.split("+")[0]}</span>
+                <span className="chip">{v.evmVersion ?? "default EVM"}</span>
+                {page.live.codeMatchesVerified === true && <span className="chip green"><Icon name="check" />Live code re-checked</span>}
+                {page.pqcUsage && (page.pqcUsage.pqcVerify || page.pqcUsage.pqcKeyStatus) && <span className="chip gold"><Icon name="shield" />References PQC precompiles (heuristic)</span>}
+              </p>
+            )}
+          </div>
         </div>
-        <p className="mono addr">{page.address} <Copy value={page.address} /></p>
-        <p className="mono muted addr">{page.bech32}</p>
         {v && page.live.codeMatchesVerified === false && <p className="notice bad" role="alert">The code at this address has changed since it was verified. The source below describes the old code.</p>}
         {v && page.live.codeMatchesVerified === null && <p className="notice">The chain could not be reached, so the live code was not re-checked.</p>}
         {!v && <p>This address holds code, but nobody has submitted matching source. <a href={`#/submit?address=${page.address}`}>Verify it</a>.</p>}
@@ -56,7 +72,7 @@ export function ContractView({ address, config }: { address: string; config: Con
         <>
           <div className="grid">
             <section className="card">
-              <h2>Verification</h2>
+              <h2><Icon name="check" /> Verification</h2>
               <dl className="fields">
                 <Field name="Compiler" value={v.compiler} />
                 <Field name="EVM version" value={v.evmVersion ?? "compiler default"} />
@@ -73,7 +89,7 @@ export function ContractView({ address, config }: { address: string; config: Con
           </div>
           <BadgeCard address={page.address} />
 
-          <section className="card">
+          <section className="card scroll-in">
             <div className="tabs" role="tablist" aria-label="Contract details">
               {(["source", "abi", "read", "cbom"] as Tab[]).map((t) => (
                 <button key={t} type="button" role="tab" aria-selected={tab === t} className={tab === t ? "tab on" : "tab"} onClick={() => setTab(t)}>
@@ -113,7 +129,7 @@ function HallmarkCard({ page }: { page: ContractPage }) {
   const pqc = [h.usesPqcVerify && "pqcVerify", h.usesPqcKeyStatus && "pqcKeyStatus"].filter(Boolean).join(", ") || "none";
   return (
     <section className="card hallmark">
-      <h2>Also recorded in Hallmark</h2>
+      <h2><Icon name="layers" /> Also recorded in Hallmark</h2>
       <p className="muted small">
         <a href={HALLMARK_REPO} rel="noreferrer noopener" target="_blank">Hallmark</a> is a separate fest project with its own on-chain registry. This is its record, read from{" "}
         <span className="mono" title={h.registry}>{short(h.registry)}</span>; Assay did not check or sign it.
@@ -191,7 +207,7 @@ function Attestations({ page, config, onChange }: { page: ContractPage; config: 
 
   return (
     <section className="card">
-      <h2>Publisher attestations</h2>
+      <h2><Icon name="shield" /> Publisher attestations</h2>
       {!registry && <p className="muted">AssayRegistry is not deployed yet, so nothing can be attested. This contract shows as <strong>verified, not attested</strong>.</p>}
       {registry && readError && <p className="error" role="alert">Could not read the registry from the chain.</p>}
       {registry && list?.length === 0 && page.pendingAttestations.length === 0 && <p className="muted">Verified, not attested. No publisher has signed for this contract.</p>}
@@ -266,7 +282,7 @@ function SourceTab({ address, entry }: { address: string; entry: string }) {
   }, [address]);
   const names = useMemo(() => Object.keys(sources ?? {}).sort((a, b) => (a === entry ? -1 : b === entry ? 1 : a.localeCompare(b))), [sources, entry]);
   if (error) return <p className="error" role="alert">{error}</p>;
-  if (!sources) return <p className="muted">Loading…</p>;
+  if (!sources) return <p className="muted" aria-busy="true">Loading the source…</p>;
   return (
     <>
       <div className="source-bar">
@@ -299,7 +315,7 @@ function BadgeCard({ address }: { address: string }) {
   const markdown = `[![Assay](${url})](${window.location.href.split("#")[0]}#/contract/${address})`;
   return (
     <section className="card badge-card">
-      <h2>README badge</h2>
+      <h2><Icon name="badge" /> README badge</h2>
       <p><img src={url} alt="Assay badge for this contract" height="20" /></p>
       <p className="muted small">{SNAPSHOT ? "In this snapshot the badge shows the state at export time." : "The badge re-reads the live code and the registry on every request."}</p>
       <div className="source-bar"><code className="mono small badge-md">{markdown}</code><Copy value={markdown} label="Copy Markdown" /></div>

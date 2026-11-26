@@ -1,25 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Assay cover: See the source. Know who signed it.">
-  <title>Assay — See the source. Know who signed it.</title>
-  <rect width="1280" height="720" fill="#0E1726"/>
+  <title>Assay: See the source. Know who signed it.</title>
+  <defs>
+    <linearGradient id="cv-gold" x1="12" y1="6" x2="84" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8DC8C"/><stop offset="0.5" stop-color="#E8B339"/><stop offset="1" stop-color="#B07F22"/>
+    </linearGradient>
+    <linearGradient id="cv-core" x1="20" y1="14" x2="76" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16233A"/><stop offset="1" stop-color="#0A1220"/>
+    </linearGradient>
+    <linearGradient id="cv-text" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F8DC8C"/><stop offset="1" stop-color="#E8B339"/>
+    </linearGradient>
+    <radialGradient id="cv-glow-a" cx="0.22" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#E8B339" stop-opacity="0.22"/><stop offset="1" stop-color="#E8B339" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cv-glow-b" cx="0.85" cy="0.1" r="0.55">
+      <stop offset="0" stop-color="#3D6BD8" stop-opacity="0.22"/><stop offset="1" stop-color="#3D6BD8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="cv-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="#070D18"/>
+  <rect width="1280" height="720" fill="url(#cv-grid)"/>
+  <rect width="1280" height="720" fill="url(#cv-glow-a)"/>
+  <rect width="1280" height="720" fill="url(#cv-glow-b)"/>
   <!-- faint bytecode texture -->
-  <g font-family="Consolas, 'Courier New', monospace" font-size="22" fill="#F6F3EC" fill-opacity="0.06">
-    <text x="60" y="90">6080604052348015600e575f5ffd5b50600436106030575f3560e01c8063</text>
-    <text x="60" y="130">a264697066735822122041c9f3b07d5e8a16e2f0b4c7d9a3516e8f2b0c4d</text>
-    <text x="60" y="610">5b5f5ffd5b603a6044565b60405190815260200160405180910390f35b5f</text>
-    <text x="60" y="650">64736f6c634300081c0033a2646970667358221220e8b3392fbf710e1726</text>
+  <g font-family="Consolas, 'Courier New', monospace" font-size="20" fill="#F6F3EC" fill-opacity="0.05">
+    <text x="60" y="80">6080604052348015600e575f5ffd5b50600436106030575f3560e01c8063</text>
+    <text x="60" y="660">64736f6c634300081c0033a2646970667358221220e8b3392fbf710e1726</text>
   </g>
-  <!-- mark -->
-  <g transform="translate(96,216) scale(3)">
-    <polygon points="28,4 68,4 92,28 92,68 68,92 28,92 4,68 4,28" fill="#0E1726" stroke="#E8B339" stroke-width="4" stroke-linejoin="round"/>
-    <polygon points="31,12 65,12 84,31 84,65 65,84 31,84 12,65 12,31" fill="none" stroke="#E8B339" stroke-opacity="0.35" stroke-width="1.5"/>
-    <path d="M27 50 L42 65 L70 33" fill="none" stroke="#E8B339" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- seal -->
+  <g transform="translate(110,190) scale(3.5)">
+    <polygon points="29,3 67,3 93,29 93,67 67,93 29,93 3,67 3,29" fill="url(#cv-gold)"/>
+    <polygon points="31.5,9 64.5,9 87,31.5 87,64.5 64.5,87 31.5,87 9,64.5 9,31.5" fill="url(#cv-core)"/>
+    <g stroke="#E8B339" stroke-opacity="0.14" stroke-width="1"><path d="M20 34 L76 34 M16 48 L80 48 M20 62 L76 62 M34 18 L34 78 M48 14 L48 82 M62 18 L62 78"/></g>
+    <polygon points="33,14.5 63,14.5 81.5,33 81.5,63 63,81.5 33,81.5 14.5,63 14.5,33" fill="none" stroke="url(#cv-gold)" stroke-opacity="0.55" stroke-width="1.5"/>
+    <path d="M28.5 49.5 L42 63 L68.5 34.5" fill="none" stroke="url(#cv-gold)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <!-- wordmark and tagline -->
   <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
-    <text x="456" y="330" font-size="120" font-weight="700" letter-spacing="22" fill="#F6F3EC">ASSAY</text>
-    <text x="460" y="400" font-size="40" font-weight="400" fill="#E8B339">See the source. Know who signed it.</text>
-    <text x="460" y="462" font-size="26" font-weight="400" fill="#F6F3EC" fill-opacity="0.75">Contract verification with post-quantum publisher signatures</text>
-    <rect x="460" y="500" width="456" height="48" rx="24" fill="none" stroke="#E8B339" stroke-width="2"/>
-    <text x="484" y="532" font-size="22" font-weight="600" fill="#E8B339">Post-Quantum dApp · QoreChain testnet</text>
+    <text x="510" y="300" font-size="124" font-weight="800" letter-spacing="24" fill="#FFFFFF">ASSAY</text>
+    <rect x="514" y="326" width="72" height="6" rx="3" fill="#E8B339"/>
+    <text x="512" y="400" font-size="44" font-weight="600" fill="url(#cv-text)">See the source. Know who signed it.</text>
+    <text x="512" y="452" font-size="25" fill="#C9D2E0">Source verification for QoreChain contracts, with</text>
+    <text x="512" y="486" font-size="25" fill="#C9D2E0">ML-DSA-87 publisher signatures checked on chain.</text>
+    <g font-size="20" font-weight="600">
+      <rect x="512" y="530" width="226" height="44" rx="22" fill="#E8B339" fill-opacity="0.12" stroke="#E8B339" stroke-opacity="0.6"/>
+      <text x="536" y="559" fill="#F8DC8C">Post-Quantum dApp</text>
+      <rect x="752" y="530" width="176" height="44" rx="22" fill="#2FBF71" fill-opacity="0.12" stroke="#2FBF71" stroke-opacity="0.6"/>
+      <text x="776" y="559" fill="#7BE3AA">pqcVerify</text>
+      <rect x="942" y="530" width="232" height="44" rx="22" fill="#3D6BD8" fill-opacity="0.14" stroke="#6E93F0" stroke-opacity="0.6"/>
+      <text x="966" y="559" fill="#AFC4FA">QoreChain testnet</text>
+    </g>
   </g>
 </svg>

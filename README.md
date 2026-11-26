@@ -6,6 +6,9 @@
 [![CI](https://github.com/AIVirtualDoctor/assay/actions/workflows/ci.yml/badge.svg)](https://github.com/AIVirtualDoctor/assay/actions/workflows/ci.yml)
 [![Live check](https://github.com/AIVirtualDoctor/assay/actions/workflows/live-check.yml/badge.svg)](https://github.com/AIVirtualDoctor/assay/actions/workflows/live-check.yml)
 
+**Live demo:** [aivirtualdoctor.github.io/assay](https://aivirtualdoctor.github.io/assay/), a read-only build of the web app.
+It includes worked examples, the docs and the on-chain evidence. Attestations are read from the chain in your browser.
+
 ## Check it in 60 seconds
 
 Node 22+ and pnpm 10. No `.env`, key, API or wallet needed:
@@ -46,7 +49,7 @@ Built for Build Before Q-Day: The QoreChain Developer Fest, Post-Quantum dApp ca
 | Re-check | `assay check` re-runs a verification locally against the live code and the on-chain record |
 | Proxy detection | EIP-1967 (implementation, beacon), EIP-1822 and EIP-1167, on the contract page, CLI, API and MCP |
 | Badge | `GET /badge/<address>.svg`, re-read on every request. The badge at the top is `AssayRegistry`'s, exported on 25 Nov 2026 |
-| Hosted demo | Static read-only build is ready (`build:snapshot`); not hosted yet |
+| Hosted demo | Read-only build on GitHub Pages: https://aivirtualdoctor.github.io/assay/ (attestations are read from the chain in the browser) |
 | Scoped window, relayer rule | The window admitted the registry call and refused an out-of-scope one; the relayer rule lists only three registry functions (see below) |
 | QCAI audit | Both stages done: 25 Nov (85/100) and 26 Nov on the deployed source (82/100); 4 findings each, all answered, no contract change needed. See [docs/AUDIT.md](docs/AUDIT.md) |
 

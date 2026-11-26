@@ -1,7 +1,8 @@
 import { useMemo, useState, type ChangeEvent, type FormEvent } from "react";
 import { validateAddress } from "@assay/core/browser";
 import { READ_ONLY_MESSAGE, SNAPSHOT, api, ApiError, type VerifyOutcome } from "./api.ts";
-import { MatchBadge } from "./ui.tsx";
+import { Icon } from "./icons.tsx";
+import { MatchBadge, Seal } from "./ui.tsx";
 
 interface Parsed {
   raw: unknown;
@@ -44,6 +45,7 @@ export function Submit() {
   const [error, setError] = useState<string | null>(null);
   const [detail, setDetail] = useState<string[] | undefined>();
   const [result, setResult] = useState<VerifyOutcome | null>(null);
+  const [over, setOver] = useState(false);
 
   const units = useMemo(() => Object.keys(parsed?.sources ?? {}).sort(), [parsed]);
   const names = useMemo(() => contractsIn(parsed?.sources[file]?.content ?? ""), [parsed, file]);
@@ -90,14 +92,24 @@ export function Submit() {
   };
 
   return (
-    <section className="card narrow">
-      <h1>Verify a contract</h1>
+    <section className="card narrow ring reveal">
+      <div className="row"><span className="ficon" style={{ width: 40, height: 40, borderRadius: 11, display: "grid", placeItems: "center", background: "rgba(232,179,57,.1)", color: "var(--gold-1)" }}><Icon name="upload" /></span><h1>Verify a contract</h1></div>
       <p className="muted">Upload the exact compiler input. Re-reading files from a working tree can change line endings and the metadata hash.</p>
       {SNAPSHOT && <p className="notice" role="note">{READ_ONLY_MESSAGE}</p>}
+      <div className="progress" aria-hidden="true">
+        <span className={address.trim() ? "done" : undefined}>1 Address</span>
+        <span className={parsed ? "done" : undefined}>2 Compiler input</span>
+        <span className={result ? "done" : undefined}>3 Result</span>
+      </div>
       <form onSubmit={(e) => void submit(e)} className="form">
         <label>Contract address<input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="0x… or qor1…" spellCheck={false} required /></label>
         <label>Compiler input
-          <input type="file" accept=".json,application/json" onChange={(e) => void onFile(e)} />
+          <span className={over ? "dropzone over" : "dropzone"} onDragOver={() => setOver(true)} onDragLeave={() => setOver(false)} onDrop={() => setOver(false)}>
+            <span className="dz-icon"><Icon name="file" /></span>
+            <span>Drop a JSON file here</span>
+            <span className="dz-cta">Choose file</span>
+            <input type="file" accept=".json,application/json" onChange={(e) => void onFile(e)} />
+          </span>
           <span className="hint">{parsed ? `${parsed.kind}: ${fileName}, ${units.length} source files` : "Standard JSON, Hardhat build-info (artifacts/build-info) or Foundry build-info."}</span>
         </label>
         {parsed && (
@@ -120,13 +132,13 @@ export function Submit() {
           <span className="hint">Also checks the creation code and decodes constructor arguments.</span>
         </label>
         <label className="check"><input type="checkbox" checked={searchEvm} onChange={(e) => setSearchEvm(e.target.checked)} /> Try other EVM versions if the first does not match</label>
-        <button type="submit" disabled={busy}>{busy ? "Compiling…" : "Verify"}</button>
+        <button type="submit" disabled={busy}>{busy ? <><span className="spinner" aria-hidden="true" />Compiling…</> : <><Icon name="check" />Verify</>}</button>
       </form>
       <div aria-live="polite">
         {error && <div className="notice bad" role="alert"><p>{error}</p>{detail?.map((d, i) => <pre className="code small" key={i}><code>{d}</code></pre>)}</div>}
         {result && (
           <div className={`notice ${result.status === "mismatch" ? "bad" : "good"}`}>
-            <p><MatchBadge status={result.status} /> {result.compiler}{result.evmVersion ? `, ${result.evmVersion}` : ""}</p>
+            <p className="row">{result.status !== "mismatch" && <Seal size={44} mode="stamp" />}<MatchBadge status={result.status} /> {result.compiler}{result.evmVersion ? `, ${result.evmVersion}` : ""}</p>
             {result.status === "mismatch"
               ? <p>The compiled code differs from the code on chain ({result.comparison.differingBytes?.toLocaleString()} bytes differ, first at byte {result.comparison.firstDiffByte}). Nothing was saved.</p>
               : <p><a href={`#/contract/${result.address}`}>Open the contract page</a></p>}

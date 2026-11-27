@@ -11,7 +11,7 @@ export const explorerAddress = (a: string) => `${EXPLORER}/address/${a}`;
 export const explorerTx = (hash: string) => `${EXPLORER}/tx/${hash}`;
 
 /** YouTube video id of the demo, set once it is uploaded. Empty: the Demo page shows the cover instead. */
-export const DEMO_VIDEO_ID = "5TvFN7rsPUU";
+export const DEMO_VIDEO_ID = "YdhJTcxAl5c";
 
 export const NETWORK = { chainId: deployments.network, evmChainId: deployments.evmChainId };
 

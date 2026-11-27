@@ -26,7 +26,7 @@ export function Demo() {
 
       <section className="section">
         <SectionHead eyebrow="Try it now" icon="eye" title="A guided tour on live testnet data" />
-        <div className="steps" style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+        <div className="steps steps-3">
           {WALK.map((w, i) => (
             <div className="card step lift scroll-in" key={w.title}>
               <span className="num">{i + 1}</span>

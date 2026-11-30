@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { api, type Config, type ContractSummary } from "./api.ts";
-import { NETWORK, REGISTRY } from "./facts.ts";
+import { SNAPSHOT, api, type Config, type ContractSummary } from "./api.ts";
+import { GUARD, NETWORK, REGISTRY } from "./facts.ts";
 import { Icon, type IconName } from "./icons.tsx";
 import { Copy, Counter, MatchBadge, SectionHead, Seal, Skeleton, short } from "./ui.tsx";
 
@@ -64,7 +64,7 @@ function FestTable({ fest }: { fest: FestChecks }) {
   return (
     <section className="card ring scroll-in">
       <h2>Fest contracts, re-checked against the chain</h2>
-      <p className="muted">{fest.matched} matched ({fest.exact} exact), {fest.mismatched} mismatched{fest.notReproduced ? `, ${fest.notReproduced} not reproduced from their public repository` : ""}, {fest.noPublicSource} with no public source. Checked {fest.checkedAt}. Read-only, from each project's public repository.</p>
+      <p className="muted">{fest.matched} matched ({fest.exact} exact), {fest.mismatched} mismatched{fest.notReproduced ? `, ${fest.notReproduced} not reproduced from their public repository` : ""}, {fest.noPublicSource} with no public source. Compared with the live code on {fest.checkedAt}, read-only, from source taken from each project's public repository.</p>
       <div className="table-tools">
         <label className="sr" htmlFor="fest-filter">Filter fest contracts</label>
         <input id="fest-filter" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter by contract, project or address" />
@@ -104,6 +104,8 @@ export function Home({ config }: { config: Config | null }) {
   const [fest, setFest] = useState<FestChecks | null>(null);
   const [all, setAll] = useState(false);
   const registry = config?.registry ?? REGISTRY;
+  // Shown only when the loaded list really holds both of Assay's own contracts.
+  const ownListed = rows !== null && [REGISTRY, GUARD].every((a) => rows.some((r) => r.address.toLowerCase() === a.toLowerCase()));
 
   useEffect(() => {
     Promise.all([api.contracts(), api.stats()])
@@ -154,7 +156,7 @@ export function Home({ config }: { config: Config | null }) {
           <div className="scroll-in"><dt><Icon name="layers" />Code matches</dt><dd><Counter value={stats.partial} /></dd></div>
           <div className="scroll-in" title="Other teams' contracts re-checked from their public repositories (see the table below)"><dt><Icon name="users" />Fest contracts checked</dt><dd>{fest ? <Counter value={fest.contracts.length} /> : "–"}</dd></div>
         </dl>
-        <p className="muted small" style={{ margin: "-8px 0 0" }}>Verified contracts include Assay's own two (the registry and the Asset Kit guard); the rest are other teams' contracts, re-checked in the table below.</p>
+        {ownListed && <p className="muted small" style={{ margin: "-8px 0 0" }}>Verified contracts include Assay's own two (the registry and the Asset Kit guard){SNAPSHOT ? "; the rest are other teams' contracts, re-checked in the table below" : ""}.</p>}
         </>
       ) : !error && <div className="stats">{[0, 1, 2, 3].map((i) => <div key={i}><Skeleton h={14} w="60%" /><div style={{ height: 10 }} /><Skeleton h={30} w="40%" /></div>)}</div>}
 

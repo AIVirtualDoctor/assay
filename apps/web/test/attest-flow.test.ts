@@ -2,7 +2,7 @@ import { addressFromPublicKey, deriveCanonicalPqKey, deriveClassicalKey, signMes
 import { describe, expect, it, vi } from "vitest";
 import { bytesToHex, encodeFunctionResult, hexToBytes, keccak256, parseAbi, toBytes, type Hex } from "viem";
 import { requireEvmAddress, verifyDigestSignature, type ChainReader } from "@assay/core/browser";
-import { FlowError, extractPqSignature, signAttestationInWallet, type FlowDeps, type Prepared, type WalletLike } from "../src/attest-flow.ts";
+import { FlowError, cliFallback, extractPqSignature, signAttestationInWallet, type FlowDeps, type Prepared, type WalletLike } from "../src/attest-flow.ts";
 
 const CHAIN = "qorechain-diana";
 // A published BIP-39 test vector, used only to derive throwaway test keys.
@@ -68,5 +68,23 @@ describe("QoreX attestation flow", () => {
       expect(() => extractPqSignature(bad)).toThrow(FlowError);
     }
     expect(CHAIN).toBe("qorechain-diana");
+  });
+});
+
+describe("cliFallback", () => {
+  const REG = "0x23f35f7923CE63F9A67cdC4443d1Bc9e3Bea82d5";
+  const HASH = `0x${"ab".repeat(32)}`;
+
+  it("uses the contract's own source hash and match kind", () => {
+    for (const status of ["exact_match", "match"] as const) {
+      const cmd = cliFallback(TARGET, REG, { sourceHash: HASH, status });
+      expect(cmd).toContain(`--source-hash ${HASH} --match ${status} --registry ${REG}`);
+    }
+  });
+
+  it("keeps placeholders, not a guessed value, when the contract has no verification or the registry is unknown", () => {
+    const cmd = cliFallback(TARGET, null, null);
+    expect(cmd).toContain("--source-hash <hash> --match <exact_match|match> --registry <registry>");
+    expect(cmd).not.toContain("--match exact_match");
   });
 });

@@ -94,6 +94,9 @@ export async function signAttestationInWallet(target: string, deps: FlowDeps): P
   return { state: res.state, publisher };
 }
 
-/** The command a publisher can run when browser signing is unavailable. */
-export const cliFallback = (target: string, registry: string | null) =>
-  `pnpm assay sign --target ${target} --source-hash <hash> --match exact_match --registry ${registry ?? "<registry>"}\npnpm assay publish --signed attestation.signed.json --api <api url>`;
+/**
+ * The command a publisher can run when browser signing is unavailable. The source hash and match kind come from the
+ * contract's verification; without one they stay as placeholders rather than a guessed value.
+ */
+export const cliFallback = (target: string, registry: string | null, verified: { sourceHash: string; status: "exact_match" | "match" } | null = null) =>
+  `pnpm assay sign --target ${target} --source-hash ${verified?.sourceHash ?? "<hash>"} --match ${verified?.status ?? "<exact_match|match>"} --registry ${registry ?? "<registry>"}\npnpm assay publish --signed attestation.signed.json --api <api url>`;

@@ -11,6 +11,9 @@ interface Parsed {
   kind: string;
 }
 
+/** `sources` must map at least one file name to its entry: a non-empty plain object, not an array, string or number. */
+const isFileMap = (v: unknown): v is Record<string, { content?: string }> => typeof v === "object" && v !== null && !Array.isArray(v) && Object.keys(v).length > 0;
+
 /** Reads standard JSON, Hardhat build-info or Foundry build-info. */
 export function parseCompilerInput(text: string): Parsed {
   let raw: Record<string, any>;
@@ -19,17 +22,17 @@ export function parseCompilerInput(text: string): Parsed {
   } catch {
     throw new Error("This file is not valid JSON.");
   }
-  if (raw?.input?.sources) {
+  if (isFileMap(raw?.input?.sources)) {
     return { raw, sources: raw.input.sources, compiler: raw.solcLongVersion ?? raw.solcVersion ?? "", kind: "Build-info" };
   }
-  if (raw?.sources) return { raw, sources: raw.sources, compiler: "", kind: "Standard JSON" };
+  if (isFileMap(raw?.sources)) return { raw, sources: raw.sources, compiler: "", kind: "Standard JSON" };
   throw new Error("No sources found. Use Solidity standard JSON or a Hardhat or Foundry build-info file.");
 }
 
 export const contractsIn = (source: string): string[] =>
-  [...source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "").matchAll(/^\s*(?:abstract\s+)?(contract|library)\s+([A-Za-z_$][\w$]*)/gm)]
-    .filter((m) => !m[0].includes("abstract"))
-    .map((m) => m[2]!);
+  [...source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "").matchAll(/^\s*(abstract\s+)?(contract|library)\s+([A-Za-z_$][\w$]*)/gm)]
+    .filter((m) => m[1] === undefined)
+    .map((m) => m[3]!);
 
 export function Submit() {
   const initial = new URLSearchParams(window.location.hash.split("?")[1] ?? "").get("address") ?? "";
@@ -137,7 +140,7 @@ export function Submit() {
           <span className="hint">Also checks the creation code and decodes constructor arguments.</span>
         </label>
         <label className="check"><input type="checkbox" checked={searchEvm} onChange={(e) => setSearchEvm(e.target.checked)} /> Try other EVM versions if the first does not match</label>
-        <button type="submit" disabled={busy}>{busy ? <><span className="spinner" aria-hidden="true" />Compiling…</> : <><Icon name="check" />Verify</>}</button>
+        <button type="submit" disabled={busy || SNAPSHOT} title={SNAPSHOT ? READ_ONLY_MESSAGE : undefined}>{busy ? <><span className="spinner" aria-hidden="true" />Compiling…</> : <><Icon name="check" />Verify</>}</button>
       </form>
       <div aria-live="polite">
         {error && <div className="notice bad" role="alert"><p>{error}</p>{detail?.map((d, i) => <pre className="code small" key={i}><code>{d}</code></pre>)}</div>}

@@ -160,7 +160,7 @@ export function App() {
   const doc = /^\/docs(?:\/([\w-]+))?(?:~([\w-]+))?$/.exec(path);
   let page;
   let title = "See the source. Know who signed it.";
-  if (contract) { page = <ContractView key={contract} address={contract} config={config} />; title = `Contract ${contract.slice(0, 10)}…`; }
+  if (contract) { page = <ContractView key={contract} address={contract} config={config} configFailed={offline} />; title = `Contract ${contract.slice(0, 10)}…`; }
   else if (path === "/submit") { page = <Submit />; title = "Verify a contract"; }
   else if (path === "/examples") { page = <Examples />; title = "Worked examples"; }
   else if (path === "/demo") { page = <Demo />; title = "Demo"; }

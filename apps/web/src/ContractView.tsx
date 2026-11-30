@@ -17,13 +17,15 @@ const STATE_LABEL: Record<AttestationView["state"], [string, string]> = {
   none: ["None", "warn"],
 };
 
-export function ContractView({ address, config }: { address: string; config: Config | null }) {
+export function ContractView({ address, config, configFailed = false }: { address: string; config: Config | null; configFailed?: boolean }) {
   const [page, setPage] = useState<ContractPage | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [tab, setTab] = useState<Tab>("source");
 
   const load = () => {
+    setError(null);
+    setNotFound(false);
     api.contract(address).then(setPage).catch((e: ApiError) => {
       if (e.status === 404) setNotFound(true);
       else setError(e.message);
@@ -85,7 +87,7 @@ export function ContractView({ address, config }: { address: string; config: Con
                 <Field name="Source hash" value={<span title={v.sourceHash}>{short(v.sourceHash)}</span>} />
               </dl>
             </section>
-            <Attestations page={page} config={config} onChange={load} />
+            <Attestations page={page} config={config} configFailed={configFailed} onChange={load} />
           </div>
           <BadgeCard address={page.address} />
 
@@ -180,7 +182,7 @@ function ProxyNotice({ proxy }: { proxy: ContractPage["proxy"] }) {
   );
 }
 
-function Attestations({ page, config, onChange }: { page: ContractPage; config: Config | null; onChange: () => void }) {
+function Attestations({ page, config, configFailed, onChange }: { page: ContractPage; config: Config | null; configFailed: boolean; onChange: () => void }) {
   const [list, setList] = useState<AttestationView[] | null>(null);
   const [readError, setReadError] = useState(false);
   const [step, setStep] = useState<string | null>(null);
@@ -218,7 +220,8 @@ function Attestations({ page, config, onChange }: { page: ContractPage; config: 
   return (
     <section className="card">
       <h2><Icon name="shield" /> Publisher attestations</h2>
-      {!config && <p className="muted" aria-busy="true">Reading the registry…</p>}
+      {!config && !configFailed && <p className="muted" aria-busy="true">Reading the registry…</p>}
+      {!config && configFailed && <p className="error" role="alert">Could not load the configuration, so the registry address is unknown. Reload the page to try again.</p>}
       {config && !registry && <p className="muted">AssayRegistry is not deployed yet, so nothing can be attested. This contract shows as <strong>verified, not attested</strong>.</p>}
       {registry && readError && <p className="error" role="alert">Could not read the registry from the chain.</p>}
       {registry && list?.length === 0 && page.pendingAttestations.length === 0 && <p className="muted">Verified, not attested. No publisher has signed for this contract.</p>}
@@ -240,7 +243,7 @@ function Attestations({ page, config, onChange }: { page: ContractPage; config: 
       {registry && SNAPSHOT && (
         <div className="sign">
           <p className="muted small">{READ_ONLY_MESSAGE} From the command line:</p>
-          <pre className="code small"><code>{cliFallback(page.address, registry)}</code></pre>
+          <pre className="code small"><code>{cliFallback(page.address, registry, page.verified)}</code></pre>
         </div>
       )}
       {registry && !SNAPSHOT && (
@@ -253,7 +256,7 @@ function Attestations({ page, config, onChange }: { page: ContractPage; config: 
               {flowError.fallback && (
                 <>
                   <p className="muted small">You can sign from the command line instead:</p>
-                  <pre className="code small"><code>{cliFallback(page.address, registry)}</code></pre>
+                  <pre className="code small"><code>{cliFallback(page.address, registry, page.verified)}</code></pre>
                 </>
               )}
             </div>

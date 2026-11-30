@@ -8,27 +8,15 @@
 // Reads the store at ASSAY_DB_URL, or ASSAY_DATA_DIR/assay.sqlite (default ./data).
 import fs from "node:fs";
 import path from "node:path";
-import { keccak256, type Address, type Hex } from "viem";
+import { keccak256, type Hex } from "viem";
 import { TESTNET, attributeSources, createChainReader, pqcUsage, readAttestations, requireEvmAddress, sourceLicense, summarizeCbom, toBech32, type Provenance } from "@assay/core";
 import { badgeFor, renderBadge } from "../src/badge.ts";
 import { readableFunctions } from "../src/read-contract.ts";
+import { dbUrl, registryAddress } from "../src/env.ts";
 import { Store } from "../src/store.ts";
 
 const here = import.meta.dirname;
 const out = path.resolve(process.argv[2] ?? path.join(here, "../../web/snapshot"));
-const dataDir = path.resolve(process.env.ASSAY_DATA_DIR ?? "./data");
-const dbUrl = process.env.ASSAY_DB_URL ?? `file:${path.join(dataDir, "assay.sqlite").split(path.sep).join("/")}`;
-
-function registryAddress(): Address | null {
-  const raw = process.env.ASSAY_REGISTRY_ADDRESS?.trim();
-  if (raw) return requireEvmAddress(raw);
-  try {
-    const d = JSON.parse(fs.readFileSync(path.join(here, "../../../deployments.testnet.json"), "utf8")) as { AssayRegistry?: { address?: string } };
-    return d.AssayRegistry?.address ? requireEvmAddress(d.AssayRegistry.address) : null;
-  } catch {
-    return null;
-  }
-}
 
 const write = (rel: string, value: unknown) => {
   const file = path.join(out, rel);
@@ -42,7 +30,7 @@ const provenance: Record<string, Provenance> = provenanceFile
   : {};
 const registry = registryAddress();
 const chain = createChainReader(process.env.QORE_EVM_RPC_URL ?? TESTNET.evmRpc);
-const store = await Store.open(dbUrl, process.env.ASSAY_DB_TOKEN);
+const store = await Store.open(dbUrl(), process.env.ASSAY_DB_TOKEN);
 const takenAt = new Date().toISOString();
 
 fs.rmSync(out, { recursive: true, force: true });

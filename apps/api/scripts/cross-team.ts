@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { keccak256, type Hex } from "viem";
 import { TESTNET, createChainReader, generateCbom, pqcUsage, verifyContract } from "@assay/core";
+import { dbUrl } from "../src/env.ts";
 import { Store } from "../src/store.ts";
 
 /** Contracts with deployed code and no published source. They are reported, never guessed at. */
@@ -21,8 +22,7 @@ if (!dir || !fs.existsSync(dir)) throw new Error("set ASSAY_CROSS_TEAM_DIR to a 
 const args = process.argv.slice(2).filter((a) => a !== "--");
 const save = args.includes("--save");
 const out = args.find((a) => !a.startsWith("--")) ?? path.resolve(import.meta.dirname, "../../web/public/fest-checks.json");
-const dataDir = path.resolve(process.env.ASSAY_DATA_DIR ?? "./data");
-const store = save ? await Store.open(process.env.ASSAY_DB_URL ?? `file:${path.join(dataDir, "assay.sqlite").split(path.sep).join("/")}`, process.env.ASSAY_DB_TOKEN) : null;
+const store = save ? await Store.open(dbUrl(), process.env.ASSAY_DB_TOKEN) : null;
 const chain = createChainReader(process.env.QORE_EVM_RPC_URL ?? TESTNET.evmRpc);
 
 const results: Record<string, unknown>[] = [];

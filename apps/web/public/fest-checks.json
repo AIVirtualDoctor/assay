@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-25",
+  "checkedAt": "2026-11-30",
   "network": "qorechain-diana",
   "matched": 38,
   "exact": 13,
@@ -680,5 +680,5 @@
       "runtimeCodeHash": "0xd3be2c5dc17bcdc008ebe9ae7b65729b132a697f2973aaee5f0e713bf01d3c8c"
     }
   ],
-  "pqcCheckedAt": "2026-11-25"
+  "pqcCheckedAt": "2026-11-30"
 }

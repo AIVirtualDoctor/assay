@@ -75,8 +75,8 @@ Run `pnpm exec tsx scripts/deploy.ts input` to get the `--input`, `--file` and `
 repository root, using absolute paths:
 
 ```powershell
-pnpm assay verify --address <registry> --input <build-info> --file project/contracts/AssayRegistry.sol --contract AssayRegistry --out <dir>esult.json
-pnpm assay sign --result <dir>esult.json --out <dir>\signed.json
+pnpm assay verify --address <registry> --input <build-info> --file project/contracts/AssayRegistry.sol --contract AssayRegistry --out <dir>\result.json
+pnpm assay sign --result <dir>\result.json --out <dir>\signed.json
 pnpm assay publish --signed <dir>\signed.json --api http://127.0.0.1:8791
 ```
 

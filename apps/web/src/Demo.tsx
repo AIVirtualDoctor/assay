@@ -44,7 +44,7 @@ export function Demo() {
           <div className="term-bar"><i /><i /><i /><span>quick start</span><Copy value={QUICKSTART} /></div>
           <pre tabIndex={0}>{QUICKSTART}</pre>
         </div>
-        <p className="muted small">It prints <code>ok: the bundle, the live code and the on-chain record agree</code> twice and exits 0. Any difference exits 3.</p>
+        <p className="muted small">For each contract it prints a line starting <code>ok:</code> that ends “the bundle, the live code and the on-chain record agree”, and exits 0. Any difference exits 3.</p>
       </section>
     </>
   );

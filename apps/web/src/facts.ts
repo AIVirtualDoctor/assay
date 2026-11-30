@@ -10,7 +10,7 @@ export const EXPLORER = "https://explore.qore.network";
 export const explorerAddress = (a: string) => `${EXPLORER}/address/${a}`;
 export const explorerTx = (hash: string) => `${EXPLORER}/tx/${hash}`;
 
-/** YouTube video id of the demo, set once it is uploaded. Empty: the Demo page shows the cover instead. */
+/** YouTube video id of the demo. Empty: the Demo page shows the cover instead. */
 export const DEMO_VIDEO_ID = "YdhJTcxAl5c";
 
 export const NETWORK = { chainId: deployments.network, evmChainId: deployments.evmChainId };
@@ -33,7 +33,7 @@ export const ACCOUNTS = [
 /** `cosmos` hashes open on the explorer; EVM hashes are shown to copy. */
 export const EVIDENCE: { what: string; tx: string; cosmos: boolean; result: string }[] = [
   { what: "AssayRegistry created through MsgExecuteEVM", tx: deployments.AssayRegistry.deployTx, cosmos: true, result: "owner() = the project account" },
-  { what: "ML-DSA-87 key registered with proof of possession: project account", tx: "7D1D942902D84A8B76A35A84FE12164F41D20E96D6F6E88E516870DD37BA8D72", cosmos: true, result: "MsgRegisterPQCKey; pqcKeyStatus reads this key for every signature check" },
+  { what: "ML-DSA-87 key registered with proof of possession: project account", tx: "7D1D942902D84A8B76A35A84FE12164F41D20E96D6F6E88E516870DD37BA8D72", cosmos: true, result: "MsgRegisterPQCKeyV2; pqcKeyStatus reads this key for every signature check" },
   { what: "ML-DSA-87 key registered with proof of possession: verifier", tx: "9A16D8F2F57E99FE44922FEDCD15E06655931397EAEBCC07E97B025CE24D10DC", cosmos: true, result: "Registered; the verifier's transactions carry hybrid signatures" },
   { what: "Owner-signed setVerifier through the smart account", tx: "9A9D41D1E0C7986701490F503D1C662414226EC5DBCFFC3E9C1F3F6225F70E3B", cosmos: true, result: "Verifier added; pqcVerify checked the owner's ML-DSA-87 signature" },
   { what: "Scoped EVM window, allowed target = AssayRegistry only", tx: "9342A8CFD3D7E01A92B8D8431596E0638D9D052EA9AEF8F1EF4DDA244BC3ECE7", cosmos: true, result: "An out-of-scope call through it was refused" },

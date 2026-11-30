@@ -9,6 +9,8 @@
 **Live demo:** [aivirtualdoctor.github.io/assay](https://aivirtualdoctor.github.io/assay/), a read-only build of the web app.
 It includes worked examples, the docs and the on-chain evidence. Attestations are read from the chain in your browser.
 
+**Video:** [a walkthrough on YouTube](https://youtu.be/YdhJTcxAl5c), under three minutes.
+
 ## Check it in 60 seconds
 
 Node 22+ and pnpm 10. No `.env`, key, API or wallet needed:
@@ -21,8 +23,8 @@ pnpm judge
 
 `pnpm judge` recompiles the two attested contracts from the bundles in [`examples/`](examples/) with an
 official, checksum-verified `solc`, compares the result with the live code on `qorechain-diana`, and checks
-that the ML-DSA-87-signed attestation on chain names the same code and source hash. It prints
-`ok: the bundle, the live code and the on-chain record agree` twice and exits 0. Any difference exits 3.
+that the ML-DSA-87-signed attestation on chain names the same code and source hash. It prints a line
+starting `ok:` that ends "the bundle, the live code and the on-chain record agree" for each contract and exits 0. Any difference exits 3.
 The first run downloads `solc` 0.8.28 once.
 
 The same check runs every day on GitHub Actions ([`live-check.yml`](.github/workflows/live-check.yml)). CI
@@ -129,6 +131,8 @@ a deploy key that was unlinked afterwards.
 
 | What | Transaction | Result |
 |---|---|---|
+| ML-DSA-87 key of the project account registered with proof of possession (`MsgRegisterPQCKeyV2`) | `7D1D942902D84A8B76A35A84FE12164F41D20E96D6F6E88E516870DD37BA8D72` | Registered; `pqcKeyStatus` reads this key for every signature check |
+| ML-DSA-87 key of the verifier registered with proof of possession (`MsgRegisterPQCKeyV2`) | `9A16D8F2F57E99FE44922FEDCD15E06655931397EAEBCC07E97B025CE24D10DC` | Registered; the verifier's transactions carry hybrid signatures |
 | Deploy key linked (`evm` + `deploy`; the account rule allows no contract call) | `5EFC7CBF…EC5F` | Linked for one day |
 | `NaiveRegistry`, `AssayRegistry` and the guard created through `MsgExecuteEVM` | `4BB5C261…39C3`, `AD2BB447…9909`, `79A67791…99DA` | Code at CREATE addresses of `0xF963…42D0`; `owner()` = `0xF963…42D0` |
 | Deploy key unlinked | `EC74E086…519B` | Revoked |
@@ -136,6 +140,7 @@ a deploy key that was unlinked afterwards.
 | Owner-signed `setVerifier(0x3085…1b05, true)` through the smart account | `9A9D41D1E0C7986701490F503D1C662414226EC5DBCFFC3E9C1F3F6225F70E3B` | `verifiers` true; `pqcVerify` checked the owner's ML-DSA-87 signature |
 | Scoped window of the verifier, allowed target = `AssayRegistry` only | `9342A8CF…ECE7` | `allowed_targets: ["0x23f3…82d5"]` |
 | First attestation (the registry attests itself), sent by the verifier through the scoped window | `0xecbdcd994a33a29a3ab0b72626ac3dbe2977518ef3bccb55e30cf24592929694` | Active, `exact_match`; `pqcVerify` and `pqcKeyStatus` checked on chain |
+| The same attestation, native side of the EVM transaction | `C7EF8215FB41AAEBF85154B9357AB862A48E1AD6DD4A4577EAE9C37D138FD04B` | `MsgEthereumTx` carrying `0xecbdcd99…9694`; opens on the explorer |
 | Out-of-scope call through the scoped window | Not admitted | Refused: "the window does not list … as an allowed recipient" |
 | Asset Kit guard attested through the smart account (no EVM window) | `C8367CD4291DE7894158F8CBB48F0B2CD8B122C2569FDB8CC56723323E79578A` | Active, `exact_match` |
 | Leaked-key demo against the deployed contracts (`eth_call`) | None sent | Control registry accepts the forged attestation and the forged revoke; `AssayRegistry` refuses both (`InvalidSignature`) |
@@ -148,8 +153,8 @@ read the state: `statusOf` / `getAttestation` on the registry, or `pnpm assay st
 
 ## Contracts from other fest teams
 
-Assay re-verified contracts that other fest projects list on their project pages, against the live code and
-from each project's public repository, read-only, on 2026-11-25:
+Assay re-verified contracts that other fest projects list on their project pages, read-only. The source was taken
+from each project's public repository on 2026-11-25; the last comparison with the live code ran on 2026-11-30:
 
 **38 matched (13 `exact_match`, 25 `match`), 0 mismatched, 10 not reproduced, 3 with no public source.**
 
@@ -218,7 +223,7 @@ from each project's public repository, read-only, on 2026-11-25:
 
 </details>
 
-\* PQC precompiles: whether the live code of a matched contract references `pqcVerify` (`0x…0a01`) or `pqcKeyStatus` (`0x…0a02`), read 2026-11-25. **A heuristic**: the runtime code is scanned for the precompile addresses pushed as constants ([`pqc-usage.ts`](packages/core/src/pqc-usage.ts)). A hit shows the address is in the code, not that the call is reached or its result checked; an address computed at run time or reached through another contract is missed. 24 of 38 matched contracts reference at least one. Reporting precompile use per contract is an idea from [Hallmark](https://github.com/agvswira/hallmark), which reports which functions call the precompiles.
+\* PQC precompiles: whether the live code of a matched contract references `pqcVerify` (`0x…0a01`) or `pqcKeyStatus` (`0x…0a02`), read 2026-11-30. **A heuristic**: the runtime code is scanned for the precompile addresses pushed as constants ([`pqc-usage.ts`](packages/core/src/pqc-usage.ts)). A hit shows the address is in the code, not that the call is reached or its result checked; an address computed at run time or reached through another contract is missed. 24 of 38 matched contracts reference at least one. Reporting precompile use per contract is an idea from [Hallmark](https://github.com/agvswira/hallmark), which reports which functions call the precompiles.
 
 
 The web app's home page shows the same list from `apps/web/public/fest-checks.json`, written by
@@ -257,6 +262,9 @@ pnpm test          # all packages
 pnpm api           # API on http://127.0.0.1:8791
 pnpm web           # web app on http://127.0.0.1:5191
 ```
+
+A fresh clone starts with an empty local store, so the local web app lists only what you verify yourself. The
+hosted demo shows the verified set as of its last export.
 
 Verify from the command line:
 
@@ -315,7 +323,7 @@ the Nomic Foundation Hardhat plugins (`@nomicfoundation/hardhat-toolbox-viem`, `
 `hardhat-viem-assertions`, `hardhat-node-test-runner`, `hardhat-network-helpers`, `hardhat-ignition`,
 `hardhat-ignition-viem`, `ignition-core`, `hardhat-keystore`, `hardhat-verify`), [Hono](https://hono.dev) with
 [`@hono/node-server`](https://github.com/honojs/node-server), [libSQL](https://github.com/tursodatabase/libsql-client-ts),
-[React](https://react.dev), [Vite](https://vite.dev), [Model Context Protocol SDK](https://github.com/modelcontextprotocol/typescript-sdk)
+[React](https://react.dev), [Vite](https://vite.dev), [Model Context Protocol SDK](https://github.com/modelcontextprotocol/typescript-sdk),
 [Zod](https://zod.dev), [Vitest](https://vitest.dev) and [tsx](https://tsx.is). The `exact_match` and `match` labels follow
 [Sourcify](https://sourcify.dev)'s vocabulary. No Sourcify code is included.
 
